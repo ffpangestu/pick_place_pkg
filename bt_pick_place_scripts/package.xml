@@ -1,0 +1,30 @@
+<package format="3">
+  <name>bt_pick_place_scripts</name>
+  <version>0.3.0</version>
+  <description>
+  Examples related to behaviortree_ros2
+  </description>
+
+  <maintainer email="firstka.pangestu@stud.h-da.de">Firstka Pangestu</maintainer>
+  <license>MIT</license>
+  <author>Firstka Pangestu</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>behaviortree_ros2</depend>
+  <depend>btcpp_ros2_interfaces</depend>
+
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>play_motion2_msgs</depend>
+
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>tf2</depend>
+  <depend>tf2_eigen</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

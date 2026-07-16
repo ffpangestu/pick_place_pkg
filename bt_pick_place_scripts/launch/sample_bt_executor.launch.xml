@@ -1,0 +1,11 @@
+<launch>
+  <arg name="sleep_server" default="true"/>
+
+  <node pkg="bt_pick_place_scripts" exec="sample_bt_executor" output="screen">
+    <param from="$(find-pkg-share bt_pick_place_scripts)/config/sample_bt_executor.yaml"/>
+  </node>
+
+  <group if="$(var sleep_server)">
+    <node pkg="bt_pick_place_scripts" exec="sleep_server" output="screen"/>
+  </group>
+</launch>

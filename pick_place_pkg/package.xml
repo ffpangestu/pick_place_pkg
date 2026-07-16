@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>pick_place_pkg</name>
+  <version>0.0.1</version>
+  <description>TODO</description>
+  <maintainer email="firstka.pangestu@stud.h-da.de">Firstka Pangestu</maintainer>
+
+  <license>Apache License 2.0</license>
+
+  <buildtool_depend>ament_cmake_auto</buildtool_depend>
+
+  <depend>h_da_gazebo_worlds</depend>
+  <depend>bt_pick_place_scripts</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
