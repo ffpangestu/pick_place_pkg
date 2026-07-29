@@ -1,0 +1,9 @@
+# Goal: no
+---
+# Result
+bool success
+string message
+int32[] ids
+geometry_msgs/PoseStamped[] poses
+---
+# Feedback: also no

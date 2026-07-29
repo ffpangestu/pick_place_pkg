@@ -1,12 +1,22 @@
 <root BTCPP_format="4">
      <BehaviorTree>
         <Sequence>
-            <CalibrateFromMotion move_name="prepare_grasp" current_eef_pose="{current_eef_pose}"/>
-            <DebugPose eef_pose="{current_eef_pose}"/>
+            <PlayMotion move_name="prepare_grasp"/>
             <MoveArmJointSpace current_eef_pose="{current_eef_pose}" x="0.578" y="0.072" z="0.642" roll="1.57" pitch="0.0" yaw="0.0"/>
-            <DebugPose eef_pose="{current_eef_pose}"/>
-            <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.1" dy="0.0" dz="0.0"/>
-            <DebugPose eef_pose="{current_eef_pose}"/>
+            
+            <Repeat num_cycles="3">
+                <Sequence>
+                    <Grip opening="100"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.1" dy="0.0" dz="0.0"/>
+                    <Grip opening="20"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.0" dy="0.0" dz="0.3"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.0" dy="0.0" dz="-0.3"/>
+                    <Grip opening="100"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="-0.1" dy="0.0" dz="0.0"/>
+                </Sequence>
+            </Repeat>
+
+            <PlayMotion move_name="home"/>
         </Sequence>
      </BehaviorTree>
 </root>
