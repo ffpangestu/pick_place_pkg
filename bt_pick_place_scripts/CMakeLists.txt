@@ -37,8 +37,8 @@ set(THIS_PACKAGE_DEPS
 
 ######################################################
 # Simple example showing how to use and customize the BtExecutionServer
-add_executable(sample_bt_executor src/sample_bt_executor.cpp)
-target_link_libraries(sample_bt_executor ${THIS_PACKAGE_DEPS})
+add_executable(bt_composer src/bt_composer.cpp)
+target_link_libraries(bt_composer ${THIS_PACKAGE_DEPS})
 
 ######################################################
 # Build an Action Client that calls the sleep action (STATIC version)
@@ -65,11 +65,40 @@ add_executable(navigate_client
 target_link_libraries(navigate_client ${THIS_PACKAGE_DEPS})
 
 ######################################################
-# Build a client that call the sleep action (Plugin version)
+# Build BT plugins (shared libs, loaded at runtime)
+# Each plugin wraps one BT node source file with BT_REGISTER_NODES
 
-add_library(sleep_plugin SHARED src/sleep_action.cpp)
-target_compile_definitions(sleep_plugin PRIVATE  BT_PLUGIN_EXPORT )
-target_link_libraries(sleep_plugin ${THIS_PACKAGE_DEPS})
+set(plugin_libs
+  sleep_plugin
+  play_motion_plugin
+  navigate_to_pose_plugin
+  move_arm_joint_space_plugin
+  move_arm_cartesian_plugin
+  spin_plugin
+  calibrate_from_motion_plugin
+  grip_plugin
+  move_head_plugin
+  debug_pose_plugin
+)
+
+add_library(sleep_plugin                  SHARED src/sleep_action.cpp)
+add_library(play_motion_plugin            SHARED src/play_motion.cpp)
+add_library(navigate_to_pose_plugin       SHARED src/navigate_to_pose.cpp)
+add_library(move_arm_joint_space_plugin   SHARED src/move_arm_joint_space.cpp)
+add_library(move_arm_cartesian_plugin     SHARED src/move_arm_cartesian.cpp)
+add_library(spin_plugin                   SHARED src/spin.cpp)
+add_library(calibrate_from_motion_plugin  SHARED src/calibrate_from_motion.cpp)
+add_library(grip_plugin                   SHARED src/grip.cpp)
+add_library(move_head_plugin              SHARED src/move_head.cpp)
+add_library(debug_pose_plugin             SHARED src/debug_pose.cpp)
+
+foreach(bt_plugin ${plugin_libs})
+  target_compile_definitions(${bt_plugin} PRIVATE BT_PLUGIN_EXPORT)
+  target_link_libraries(${bt_plugin} ${THIS_PACKAGE_DEPS})
+endforeach()
+
+######################################################
+# Build a client that calls the sleep action (Plugin version)
 
 add_executable(sleep_client_dyn src/sleep_client.cpp)
 target_compile_definitions(sleep_client_dyn PRIVATE USE_SLEEP_PLUGIN )
@@ -102,9 +131,8 @@ install(TARGETS
   sleep_client_dyn
   navigate_client
   sleep_server
-  sleep_plugin
   subscriber_test
-  sample_bt_executor
+  bt_composer
   bool_client
   bool_server
   DESTINATION lib/${PROJECT_NAME}
@@ -113,8 +141,7 @@ install(TARGETS
 ######################################################
 # INSTALL plugins for other packages to load
 
-install(TARGETS
-  sleep_plugin
+install(TARGETS ${plugin_libs}
   LIBRARY DESTINATION share/${PROJECT_NAME}/bt_plugins
   ARCHIVE DESTINATION share/${PROJECT_NAME}/bt_plugins
   RUNTIME DESTINATION share/${PROJECT_NAME}/bt_plugins

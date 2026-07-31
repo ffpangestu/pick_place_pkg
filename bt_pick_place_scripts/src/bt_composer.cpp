@@ -22,10 +22,10 @@
 // - add an extra logger, BT::StdCoutLogger
 // - add a subscriber that will continuously update a variable in the global blackboard
 
-class MyActionServer : public BT::TreeExecutionServer
+class BTComposer : public BT::TreeExecutionServer
 {
 public:
-  MyActionServer(const rclcpp::NodeOptions& options) : TreeExecutionServer(options)
+  BTComposer(const rclcpp::NodeOptions& options) : TreeExecutionServer(options)
   {
     // here we assume that the battery voltage is published as a std_msgs::msg::Float32
     sub_ = node()->create_subscription<std_msgs::msg::Float32>(
@@ -63,7 +63,7 @@ int main(int argc, char* argv[])
   rclcpp::init(argc, argv);
 
   rclcpp::NodeOptions options;
-  auto action_server = std::make_shared<MyActionServer>(options);
+  auto action_server = std::make_shared<BTComposer>(options);
 
   // TODO: This workaround is for a bug in MultiThreadedExecutor where it can deadlock when spinning without a timeout.
   // Deadlock is caused when Publishers or Subscribers are dynamically removed as the node is spinning.
