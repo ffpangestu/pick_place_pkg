@@ -24,6 +24,9 @@
   <depend>tf2</depend>
   <depend>tf2_eigen</depend>
 
+  <depend>gripping</depend>
+
+
   <export>
     <build_type>ament_cmake</build_type>
   </export>

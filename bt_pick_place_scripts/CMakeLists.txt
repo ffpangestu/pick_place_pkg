@@ -19,6 +19,8 @@ find_package(moveit_ros_planning_interface REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_eigen REQUIRED)
 find_package(play_motion2_msgs REQUIRED)
+find_package(gripping REQUIRED)
+
 
 include_directories(include)
 
@@ -33,6 +35,7 @@ set(THIS_PACKAGE_DEPS
     ${std_srvs_TARGETS}
     ${tf2_TARGETS}
     ${tf2_eigen_TARGETS}
+    ${gripping_TARGETS}
     ${btcpp_ros2_interfaces_TARGETS} )
 
 ######################################################
@@ -79,6 +82,8 @@ set(plugin_libs
   grip_plugin
   move_head_plugin
   debug_pose_plugin
+
+  kilian_control_gripper_plugin
 )
 
 add_library(sleep_plugin                  SHARED src/sleep_action.cpp)
@@ -91,6 +96,7 @@ add_library(calibrate_from_motion_plugin  SHARED src/calibrate_from_motion.cpp)
 add_library(grip_plugin                   SHARED src/grip.cpp)
 add_library(move_head_plugin              SHARED src/move_head.cpp)
 add_library(debug_pose_plugin             SHARED src/debug_pose.cpp)
+add_library(kilian_control_gripper_plugin SHARED src/kilian_control_gripper.cpp)
 
 foreach(bt_plugin ${plugin_libs})
   target_compile_definitions(${bt_plugin} PRIVATE BT_PLUGIN_EXPORT)

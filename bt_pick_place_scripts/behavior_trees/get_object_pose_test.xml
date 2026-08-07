@@ -1,0 +1,13 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="TiagoGraspWorkflow">
+        <Sequence>
+        
+            <KilianGetObjectPose
+            object_pose="{object_pose}"
+            success="{success}"
+            message="{message}"/>
+          
+
+        </Sequence>
+    </BehaviorTree>
+</root>

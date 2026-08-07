@@ -1,0 +1,18 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="TiagoGraspWorkflow">
+        <Sequence>
+            <Delay delay_msec="3000">
+                <KilianControlGripper target_percent="0.0" success="{success}" final_position="{final_position}" object_grasped="{object_grasped}" action_name="control_gripper"/>
+            </Delay>
+            
+            <Delay delay_msec="3000">
+                <KilianControlGripper target_percent="100.0" success="{success}" final_position="{final_position}" object_grasped="{object_grasped}" action_name="control_gripper"/>
+            </Delay>
+            
+            <Delay delay_msec="3000">
+                <KilianControlGripper target_percent="50.0" success="{success}" final_position="{final_position}" object_grasped="{object_grasped}" action_name="control_gripper"/>
+            </Delay>
+
+        </Sequence>
+    </BehaviorTree>
+</root>
