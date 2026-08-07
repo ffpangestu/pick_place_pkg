@@ -1,0 +1,29 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="KilianActionTest">
+        <Sequence>
+            <KilianGetObjectPose object_pose="{object_pose}" success="{success}" message="{message}" action_name="get_object_pose"/>
+
+            <KilianMoveArm 
+            x="0.61"
+            y="-0.350"
+            z="1.0"
+            rx="0.0"
+            ry="1.578"
+            rz="0.0"
+            cartesian="false"
+            action_name="move_arm"/>
+
+            <Delay delay_msec="3000">
+                <KilianControlGripper target_percent="0.0" success="{success}" final_position="{final_position}" object_grasped="{object_grasped}" action_name="control_gripper"/>
+            </Delay>
+            
+            <Delay delay_msec="3000">
+                <KilianControlGripper target_percent="100.0" success="{success}" final_position="{final_position}" object_grasped="{object_grasped}" action_name="control_gripper"/>
+            </Delay>
+
+            <Delay delay_msec="3000">
+                <PlayMotion move_name="home" action_name="play_motion2"/>
+            </Delay>
+        </Sequence>
+    </BehaviorTree>
+</root>
