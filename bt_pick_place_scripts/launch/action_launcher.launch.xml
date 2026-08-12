@@ -13,4 +13,8 @@
     <arg name="planning_time" value="60.0" />
     <arg name="velocity_scaling" value="0.8" />
   </include>
+
+  <include file="$(find-pkg-share aruco_pose)/launch/get_aruco_pose.launch.py">
+    <arg name="use_sim_time" value="True" />
+  </include>
 </launch>

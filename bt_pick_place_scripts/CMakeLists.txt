@@ -20,6 +20,7 @@ find_package(tf2 REQUIRED)
 find_package(tf2_eigen REQUIRED)
 find_package(play_motion2_msgs REQUIRED)
 find_package(gripping REQUIRED)
+find_package(aruco_pose REQUIRED)
 
 
 include_directories(include)
@@ -36,6 +37,7 @@ set(THIS_PACKAGE_DEPS
     ${tf2_TARGETS}
     ${tf2_eigen_TARGETS}
     ${gripping_TARGETS}
+    ${aruco_pose_TARGETS}
     ${btcpp_ros2_interfaces_TARGETS} )
 
 ######################################################
@@ -82,6 +84,7 @@ set(plugin_libs
   grip_plugin
   move_head_plugin
   debug_pose_plugin
+  detect_aruco_plugin
 
   kilian_control_gripper_plugin
   kilian_get_object_pose_plugin
@@ -98,6 +101,8 @@ add_library(calibrate_from_motion_plugin  SHARED src/calibrate_from_motion.cpp)
 add_library(grip_plugin                   SHARED src/grip.cpp)
 add_library(move_head_plugin              SHARED src/move_head.cpp)
 add_library(debug_pose_plugin             SHARED src/debug_pose.cpp)
+add_library(detect_aruco_plugin           SHARED src/detect_aruco.cpp)
+
 add_library(kilian_control_gripper_plugin SHARED src/kilian_control_gripper.cpp)
 add_library(kilian_get_object_pose_plugin SHARED src/kilian_get_object_pose.cpp)
 add_library(kilian_move_arm_plugin        SHARED src/kilian_move_arm.cpp)

@@ -25,6 +25,8 @@
   <depend>tf2_eigen</depend>
 
   <depend>gripping</depend>
+  <depend>aruco_pose</depend>
+
 
 
   <export>

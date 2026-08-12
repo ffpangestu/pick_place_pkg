@@ -28,7 +28,7 @@ GetArucoPoseActionServer::GetArucoPoseActionServer()
   camera_info_topic_ = this->get_parameter("camera_info_topic").as_string();
   target_frame_ = this->get_parameter("target_frame").as_string();
 
-  aruco_dict_ = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_ARUCO_ORIGINAL);
+  aruco_dict_ = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_6X6_250);
   aruco_params_ = cv::aruco::DetectorParameters::create();
 
   auto qos = rclcpp::QoS(rclcpp::KeepLast(10)).best_effort();

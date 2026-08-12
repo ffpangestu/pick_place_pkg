@@ -21,6 +21,7 @@ find_package(rosidl_default_generators REQUIRED)
 # ---------------- Action interface generation ----------------
 rosidl_generate_interfaces(${PROJECT_NAME}
   "action/GetArucoPose.action"
+  "srv/SelectTransform.srv"
   DEPENDENCIES geometry_msgs
 )
 
@@ -56,6 +57,32 @@ ament_target_dependencies(get_aruco_pose
 target_link_libraries(get_aruco_pose
   ${cpp_typesupport_target}
   ${OpenCV_LIBRARIES}
+)
+
+
+add_executable(select_transform_pose_node
+  src/select_transform_pose.cpp
+  src/select_transform_pose_node.cpp
+)
+
+target_include_directories(select_transform_pose_node PRIVATE
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+
+ament_target_dependencies(select_transform_pose_node
+  rclcpp
+  tf2_ros
+  tf2_geometry_msgs
+  geometry_msgs
+)
+
+target_link_libraries(select_transform_pose_node
+  ${cpp_typesupport_target}
+)
+
+install(TARGETS select_transform_pose_node
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 # ---------------- Install ----------------

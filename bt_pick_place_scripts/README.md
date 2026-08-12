@@ -33,3 +33,4 @@ You can also try a Behavior that is a ROS Action or Service client itself.
 ```bash
 ros2 action send_goal /behavior_server btcpp_ros2_interfaces/action/ExecuteTree "{target_tree: SleepActionSample}"
 ```
+ros2 launch tiago_gazebo tiago_gazebo.launch.py is_public_sim:=True navigation:=True slam:=True world_name:=lab_room_aruco moveit:=True
