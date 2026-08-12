@@ -16,7 +16,8 @@ public:
     return providedBasicPorts({
       InputPort<std::vector<int32_t>>("ids"),
       InputPort<std::vector<geometry_msgs::msg::PoseStamped>>("poses"),
-      InputPort<int32_t>("id"),
+      InputPort<int32_t>("target_id"),
+      InputPort<std::string>("target_frame_id"),
       InputPort<float>("offset_x"),
       InputPort<float>("offset_y"),
       InputPort<float>("offset_z"),

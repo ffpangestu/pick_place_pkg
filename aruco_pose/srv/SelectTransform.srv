@@ -1,9 +1,8 @@
 int32[] ids
 geometry_msgs/PoseStamped[] poses
-int32 id
-float64 offset_x
-float64 offset_y
-float64 offset_z
+int32 target_id
+string target_frame_id
+geometry_msgs/Pose offset
 ---
 bool success
 string message

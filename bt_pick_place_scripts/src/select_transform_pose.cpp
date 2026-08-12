@@ -3,12 +3,16 @@
 
 bool SelectTransformPose::setRequest(Request::SharedPtr& request)
 {
+  geometry_msgs::msg::Pose offset;
+
   getInput("ids", request->ids);
   getInput("poses", request->poses);
-  getInput("id", request->id);
-  getInput("offset_x", request->offset_x);
-  getInput("offset_y", request->offset_y);
-  getInput("offset_z", request->offset_z);
+  getInput("target_id", request->target_id);
+  getInput("target_frame_id", request->target_frame_id);
+
+  getInput("offset_x", request->offset.position.x);
+  getInput("offset_y", request->offset.position.y);
+  getInput("offset_z", request->offset.position.z);
   return true;
 }
 

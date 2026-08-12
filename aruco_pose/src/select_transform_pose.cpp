@@ -29,10 +29,10 @@ void SelectTransformPose::handleRequest(
     }
 
     // 1. Find the requested id
-    auto it = std::find(request->ids.begin(), request->ids.end(), request->id);
+    auto it = std::find(request->ids.begin(), request->ids.end(), request->target_id);
     if (it == request->ids.end()) {
         response->success = false;
-        response->message = "ID " + std::to_string(request->id) + " not found";
+        response->message = "ID " + std::to_string(request->target_id) + " not found";
         return;
     }
     size_t idx = std::distance(request->ids.begin(), it);
@@ -42,7 +42,7 @@ void SelectTransformPose::handleRequest(
     geometry_msgs::msg::PoseStamped transformed_pose;
     try {
         transformed_pose = tf_buffer_->transform(
-            source_pose, "base_link", tf2::durationFromSec(0.5));
+            source_pose, request->target_frame_id, tf2::durationFromSec(0.5));
     } catch (const tf2::TransformException & ex) {
         response->success = false;
         response->message = std::string("Transform failed: ") + ex.what();
@@ -50,9 +50,9 @@ void SelectTransformPose::handleRequest(
     }
 
     // 3. Apply offsets
-    transformed_pose.pose.position.x += request->offset_x;
-    transformed_pose.pose.position.y += request->offset_y;
-    transformed_pose.pose.position.z += request->offset_z;
+    transformed_pose.pose.position.x += request->offset.position.x;
+    transformed_pose.pose.position.y += request->offset.position.y;
+    transformed_pose.pose.position.z += request->offset.position.z;
 
     response->success = true;
     response->message = "OK";
