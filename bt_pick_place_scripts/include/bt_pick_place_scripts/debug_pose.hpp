@@ -3,12 +3,12 @@
 
 using namespace BT;
 
-class DebugPose : public BT::SyncActionNode
+class DebugPose : public SyncActionNode
 {
 public:
-    DebugPose(const std::string& name, const BT::NodeConfig& config);
+    DebugPose(const std::string& name, const NodeConfig& config);
 
-    BT::NodeStatus tick() override;
+    NodeStatus tick() override;
 
-    static BT::PortsList providedPorts();
+    static PortsList providedPorts();
 };

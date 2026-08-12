@@ -12,7 +12,7 @@ SelectTransformPose::SelectTransformPose() : Node("select_transform_pose")
     tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
 
     service_ = this->create_service<aruco_pose::srv::SelectTransform>(
-        "get_offset_pose",
+        "select_transform_pose",
         std::bind(&SelectTransformPose::handleRequest, this,
                   std::placeholders::_1, std::placeholders::_2));
 }

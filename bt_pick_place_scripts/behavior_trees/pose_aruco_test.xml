@@ -3,6 +3,9 @@
         <Sequence>
             <MoveHead pan="0.4" tilt="-0.7" action_name="head_controller/follow_joint_trajectory"/>
             <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+            <SelectTransformPose service_name="select_transform_pose" ids="{aruco_ids}" poses="{aruco_poses}" id="3" offset_x="0.0" offset_y="0.0" offset_z="0.0" pose="{pose}"/>
+            <DebugPose pose="{pose}"/>
+            
         </Sequence>
      </BehaviorTree>
 </root>

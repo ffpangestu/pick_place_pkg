@@ -85,6 +85,7 @@ set(plugin_libs
   move_head_plugin
   debug_pose_plugin
   detect_aruco_plugin
+  select_transform_pose_plugin
 
   kilian_control_gripper_plugin
   kilian_get_object_pose_plugin
@@ -102,6 +103,7 @@ add_library(grip_plugin                   SHARED src/grip.cpp)
 add_library(move_head_plugin              SHARED src/move_head.cpp)
 add_library(debug_pose_plugin             SHARED src/debug_pose.cpp)
 add_library(detect_aruco_plugin           SHARED src/detect_aruco.cpp)
+add_library(select_transform_pose_plugin  SHARED src/select_transform_pose.cpp)
 
 add_library(kilian_control_gripper_plugin SHARED src/kilian_control_gripper.cpp)
 add_library(kilian_get_object_pose_plugin SHARED src/kilian_get_object_pose.cpp)
