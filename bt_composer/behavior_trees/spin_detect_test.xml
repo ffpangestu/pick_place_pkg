@@ -1,0 +1,8 @@
+<root BTCPP_format="4">
+     <BehaviorTree ID="SpinDetectTest">
+        <Sequence>
+            <Spin target_yaw="1.57" action_name="spin" duration="3"/>
+            <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+        </Sequence>
+     </BehaviorTree>
+</root>

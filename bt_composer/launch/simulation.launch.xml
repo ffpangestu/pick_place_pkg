@@ -1,0 +1,17 @@
+<launch>
+  <arg name="navigation" default="True"/>
+  <arg name="moveit" default="True"/>
+  <arg name="is_public_sim" default="True"/>
+  <arg name="world_name" default="lab_room_aruco"/>
+  <arg name="slam" default="True"/>
+
+  <include file="$(find-pkg-share tiago_gazebo)/launch/tiago_gazebo.launch.py">
+    <arg name="navigation" value="$(var navigation)"/>
+    <arg name="moveit" value="$(var moveit)"/>
+    <arg name="is_public_sim" value="$(var is_public_sim)"/>
+    <arg name="world_name" value="$(var world_name)"/>
+    <arg name="slam" value="$(var slam)"/>
+  </include>
+
+  <include file="$(find-pkg-share bt_composer)/launch/bt_composer.launch.xml"/>
+</launch>

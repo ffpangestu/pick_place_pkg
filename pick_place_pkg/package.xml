@@ -10,7 +10,8 @@
   <buildtool_depend>ament_cmake_auto</buildtool_depend>
 
   <depend>h_da_gazebo_worlds</depend>
-  <depend>bt_pick_place_scripts</depend>
+  <depend>bt_composer</depend>
+  <depend>aruco_pose</depend>
 
   <export>
     <build_type>ament_cmake</build_type>

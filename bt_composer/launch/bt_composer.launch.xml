@@ -1,0 +1,5 @@
+<launch>
+  <node pkg="bt_composer" exec="bt_composer_node" output="screen">
+    <param from="$(find-pkg-share bt_composer)/config/bt_composer.yaml"/>
+  </node>
+</launch>

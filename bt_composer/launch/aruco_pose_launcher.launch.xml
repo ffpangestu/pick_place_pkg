@@ -1,0 +1,9 @@
+<launch>
+  <include file="$(find-pkg-share aruco_pose)/launch/get_aruco_pose.launch.py">
+    <arg name="use_sim_time" value="True" />
+  </include>
+
+  <include file="$(find-pkg-share aruco_pose)/launch/select_transform_pose.launch.py">
+    <arg name="use_sim_time" value="True" />
+  </include>
+</launch>

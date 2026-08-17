@@ -1,0 +1,22 @@
+<root BTCPP_format="4">
+     <BehaviorTree ID="GripperTest">
+        <Sequence>
+            <PlayMotion move_name="prepare_grasp" action_name="play_motion2"/>
+            <MoveArmJointSpace current_eef_pose="{current_eef_pose}" x="0.578" y="0.072" z="0.642" roll="1.57" pitch="0.0" yaw="0.0" action_name="arm_controller/follow_joint_trajectory"/>
+            
+            <Repeat num_cycles="3">
+                <Sequence>
+                    <Grip opening="100" action_name="gripper_controller/follow_joint_trajectory"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.1" dy="0.0" dz="0.0" action_name="arm_controller/follow_joint_trajectory"/>
+                    <Grip opening="20" action_name="gripper_controller/follow_joint_trajectory"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.0" dy="0.0" dz="0.3" action_name="arm_controller/follow_joint_trajectory"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.0" dy="0.0" dz="-0.3" action_name="arm_controller/follow_joint_trajectory"/>
+                    <Grip opening="100" action_name="gripper_controller/follow_joint_trajectory"/>
+                    <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="-0.1" dy="0.0" dz="0.0" action_name="arm_controller/follow_joint_trajectory"/>
+                </Sequence>
+            </Repeat>
+
+            <PlayMotion move_name="home" action_name="play_motion2"/>
+        </Sequence>
+     </BehaviorTree>
+</root>
