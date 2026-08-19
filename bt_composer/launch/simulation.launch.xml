@@ -14,4 +14,6 @@
   </include>
 
   <include file="$(find-pkg-share bt_composer)/launch/bt_composer.launch.xml"/>
+
+  <include file="$(find-pkg-share bt_composer)/launch/aruco_pose_launcher.launch.xml"/>
 </launch>

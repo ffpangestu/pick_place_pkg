@@ -1,0 +1,9 @@
+<root BTCPP_format="4">
+  <BehaviorTree ID="NaviToPoseTest">
+    <Sequence>
+      <NavigateToPose x="5.0" y="0.0" action_name="navigate_to_pose"/>
+      <NavigateToPose x="1.0" y="2.0" action_name="navigate_to_pose"/>
+      <NavigateToPose x="0.0" y="0.0" action_name="navigate_to_pose"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

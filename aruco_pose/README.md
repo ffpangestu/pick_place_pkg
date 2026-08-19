@@ -49,12 +49,6 @@ Launch the action server with:
 ros2 launch aruco_pose get_aruco_pose.launch.py
 ```
 
-You can also override the config file if needed:
-
-```bash
-ros2 launch aruco_pose get_aruco_pose.launch.py config_file:=/path/to/your/aruco_params.yaml
-```
-
 ## Action usage
 
 The package exposes the `aruco_pose/GetArucoPose` action. You can send a goal using:

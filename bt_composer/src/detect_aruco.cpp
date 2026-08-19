@@ -17,6 +17,17 @@ NodeStatus DetectAruco::onResultReceived(const RosActionNode::WrappedResult& wr)
   }
 
   auto ok = setOutput("ids", wr.result->ids);
+  std::string ids_str = "[";
+  for (size_t i = 0; i < wr.result->ids.size(); ++i) {
+      ids_str += std::to_string(wr.result->ids[i]);
+      if (i + 1 < wr.result->ids.size()) {
+          ids_str += ", ";
+      }
+  }
+  ids_str += "]";
+
+  RCLCPP_INFO(logger(), "%s: Detected ArUco IDs: %s", name().c_str(), ids_str.c_str());
+  
   if (!ok)
   {
     RCLCPP_ERROR(logger(), "%s: failed to set output 'ids': %s",
