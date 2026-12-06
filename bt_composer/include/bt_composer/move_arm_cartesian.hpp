@@ -8,7 +8,7 @@
 using namespace BT;
 
 // MoveArmCartesian: linear end-effector motion by (dx, dy, dz) with MoveIt
-// computeCartesianPath() (eef_step 0.01 m). Report Section 3.3.2.
+// computeCartesianPath() (eef_step 0.01 m).
 // FAILURE (nothing executed) if less than 95 % of the path can be planned.
 class MoveArmCartesian : public RosActionNode<control_msgs::action::FollowJointTrajectory>
 {

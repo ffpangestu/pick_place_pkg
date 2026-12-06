@@ -1,6 +1,6 @@
 <root BTCPP_format="4">
   <!-- ApproachAruco: iterative tree, search the marker and navigate to the goal in front of
-       it until the goal is reached (at most 4 passes). Report Section 4.4, Figure 11.
+       it until the goal is reached (at most 4 passes).
        In:   target_id, offset, orientation_mode as in SearchAruco (use planar)
              speed_limit  percent, for NavigateWithSpeedLimit
              xy_tolerance [m], yaw_tolerance [rad]  optional, default 0.25

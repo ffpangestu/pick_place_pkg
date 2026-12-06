@@ -3,7 +3,7 @@
 #include "behaviortree_cpp/condition_node.h"
 #include "bt_composer/pose_conversion.hpp"
 
-// IsPoseWithinTolerance: condition, does the robot stand at the goal? Report Section 4.4.
+// IsPoseWithinTolerance: condition, does the robot stand at the goal?
 // The goal is given in the robot base frame, so the check does not depend on the localisation.
 class IsPoseWithinTolerance : public BT::ConditionNode
 {

@@ -1,7 +1,6 @@
 <root BTCPP_format="4">
   <!-- PlaceObject: place the held object at a fixed pose in front of the robot.
        Prepare, approach (point-to-point), lower (linear), release, lift (linear), retreat.
-       Report Sections 3.3 and 4.5.
        Note: goal = arm_tool_link in base_footprint, gripper pointing down (pitch = PI/2).
              Release at z = 0.90: grasping frame about 0.06 m above table_2 (top z = 0.70).
              x = 0.65 was tuned with the robot 1.3 m in front of marker ID 2. -->

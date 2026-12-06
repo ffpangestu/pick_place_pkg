@@ -1,6 +1,6 @@
 # aruco_pose
 
-ArUco marker perception (report Sections 3.5.1 and 3.5.2). It contains two nodes:
+ArUco marker perception for the pick-and-place stack. It contains two nodes:
 
 1. **Detect** (`get_aruco_pose`): ROS2 Action server `/get_aruco_pose`. An empty goal triggers one detection on the latest camera image. The result lists all detected marker IDs with their poses **in the camera frame**.
 2. **Select and Transform** (`select_transform_pose`): ROS2 Service `/select_transform_pose`. It selects the **nearest** marker with the requested ID, applies the position offset in the **marker frame** (x/y in the marker plane, z along its normal), transforms the shifted pose into the target frame (tf2, 0.5 s timeout) and sets the orientation according to `orientation_mode` (see below).

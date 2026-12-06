@@ -9,7 +9,7 @@
 using namespace BT;
 
 // MoveArmPointToPoint: plan a point-to-point arm motion with MoveIt (plan()) and execute it.
-// Report Section 3.3.1. FAILURE if planning fails; planning blocks the tick.
+// FAILURE if planning fails; planning blocks the tick.
 class MoveArmPointToPoint : public RosActionNode<control_msgs::action::FollowJointTrajectory>
 {
 public:

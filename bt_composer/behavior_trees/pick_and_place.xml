@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- PickAndPlace: the full task as one Sequence of sub-trees on /composer.
-       Report Section 4.5, Figure 16.
        Markers in lab_room_aruco: ID 1 pick table, ID 0 can, ID 3 home, ID 2 place table.
        Run: ros2 action send_goal /composer btcpp_ros2_interfaces/action/ExecuteTree \
               "{target_tree: PickAndPlace}" -->

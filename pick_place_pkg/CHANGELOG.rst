@@ -4,7 +4,7 @@ Changelog for package pick_place_pkg
 
 1.0.0 (2026-12-04)
 ------------------
-State of the final IFP report. Everything not described in the report was removed.
+First stable release. Experimental and unused code was removed.
 
 * All packages: version 1.0.0, license Apache-2.0, one maintainer name, package format 3 header.
 * pick_place_utils: removed (blind driver, obstacle check, image saver).
@@ -15,7 +15,7 @@ State of the final IFP report. Everything not described in the report was remove
   * Removed trees: Composition, GripperTest, NaviToPoseTest, NaviSpeedLimitTest, SpinDetectTest.
   * Removed the static test executable pick_and_place_client and the scripts
     resource_test_*.py and spin_calibration.py.
-  * CMakeLists: plugins built in one loop, grouped by report section; unused dependencies removed.
+  * CMakeLists: plugins built in one loop, grouped by function; unused dependencies removed.
   * All headers use #pragma once.
 
 * aruco_pose: executable select_transform_pose_node renamed to select_transform_pose;

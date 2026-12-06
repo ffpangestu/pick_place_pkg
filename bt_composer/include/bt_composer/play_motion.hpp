@@ -5,7 +5,7 @@
 
 using namespace BT;
 
-// PlayMotion: execute a predefined PlayMotion2 motion. Report Section 3.3.3.
+// PlayMotion: execute a predefined PlayMotion2 motion.
 class PlayMotion : public RosActionNode<play_motion2_msgs::action::PlayMotion2>
 {
 public:

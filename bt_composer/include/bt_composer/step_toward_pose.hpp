@@ -12,7 +12,7 @@
 #include "bt_composer/pose_conversion.hpp"
 
 // StepTowardPose: intermediate goal at most step_distance along the line robot -> goal, facing
-// along it, or the goal itself if it is closer. Report Section 4.4 (ApproachArucoStepwise).
+// along it, or the goal itself if it is closer.
 // Robot and goal are taken in the same, current map frame, so a map error shifts both alike.
 // FAILURE if the goal is missing or a transform is not available.
 class StepTowardPose : public BT::SyncActionNode

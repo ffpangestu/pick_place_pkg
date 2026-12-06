@@ -1,5 +1,5 @@
 # Parameters of the two tree execution servers started by launch/bt_composer.launch.xml.
-# A server executes one tree at a time (report Section 3.7).
+# A server executes one tree at a time.
 
 # Worker server: executes the use-case trees, e.g. PickAndPlace, PickAruco, SearchAruco.
 bt_action_server:

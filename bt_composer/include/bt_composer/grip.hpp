@@ -6,8 +6,8 @@
 using namespace BT;
 
 // Grip: move both finger joints to x = (d_max / 2) * (opening% / 100), without a planner.
-// Report Sections 3.3.4 and 3.4: the same node drives the TIAGo and the fin-ray gripper,
-// only max_opening (d_max) differs. SUCCESS once executed (no grasp detection).
+// The same node drives the TIAGo and the fin-ray gripper; only max_opening (d_max) differs.
+// SUCCESS once executed (no grasp detection).
 class Grip : public RosActionNode<control_msgs::action::FollowJointTrajectory>
 {
 public:

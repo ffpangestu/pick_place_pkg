@@ -8,7 +8,7 @@
 using namespace BT;
 
 // SelectTransformPose: select the nearest detection with target_id, apply the offset and
-// transform it into target_frame_id (service select_transform_pose). Report Section 3.5.2.
+// transform it into target_frame_id (service select_transform_pose).
 // FAILURE if the ID is not detected or the transform is not available.
 class SelectTransformPose : public RosServiceNode<aruco_pose::srv::SelectTransform>
 {

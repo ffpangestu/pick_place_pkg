@@ -8,7 +8,7 @@
 
 using namespace BT;
 
-// NavigateToPose: send one goal to Nav2 navigate_to_pose. Report Section 3.6.
+// NavigateToPose: send one goal to Nav2 navigate_to_pose.
 // Waypoint following = one NavigateToPose per waypoint.
 class NavigateToPose : public RosActionNode<nav2_msgs::action::NavigateToPose>
 {

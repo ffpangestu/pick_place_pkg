@@ -6,7 +6,6 @@
 using namespace BT;
 
 // MoveHead: move the head to a pan/tilt position (joint motion, 2 s, no planner).
-// Report Section 3.5.3.
 class MoveHead : public RosActionNode<control_msgs::action::FollowJointTrajectory>
 {
 public:

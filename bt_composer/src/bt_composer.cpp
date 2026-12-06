@@ -9,7 +9,7 @@
 #include <behaviortree_cpp/loggers/bt_cout_logger.h>
 
 // ROS2 Node that executes a behaviour tree on request via the ROS2 Action
-// btcpp_ros2_interfaces/action/ExecuteTree (report Section 3.7).
+// btcpp_ros2_interfaces/action/ExecuteTree.
 // Plugins and tree XML files are loaded from the configuration file (bt_composer.yaml).
 class BTComposer : public BT::TreeExecutionServer
 {

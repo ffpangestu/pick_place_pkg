@@ -1,6 +1,6 @@
 <root BTCPP_format="4">
   <!-- NavigationTest: straightforward tree, one pass of search, navigate to 1.5 m in front
-       of the marker, centre. Report Section 4.4, Figure 10.
+       of the marker, centre.
        In:   target_id  wall marker (ID 1 or 2 in lab_room_aruco)
        Note: runs on /composer_main and calls its sub-trees on /composer via ExecuteTree:
              ros2 action send_goal /composer_main btcpp_ros2_interfaces/action/ExecuteTree \

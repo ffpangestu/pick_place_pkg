@@ -4,7 +4,7 @@
 #include "bt_composer/pose_conversion.hpp"
 
 // CenterCamera: compute the base rotation and head tilt that centre the camera on a target;
-// the tree executes them with Spin and MoveHead (pan 0). Report Section 3.5.4.
+// the tree executes them with Spin and MoveHead (pan 0).
 // Give pose in torso_lift_link, so the result does not depend on the head or torso position.
 class CenterCamera : public BT::SyncActionNode
 {

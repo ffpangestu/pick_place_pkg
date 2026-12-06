@@ -1,7 +1,6 @@
 <root BTCPP_format="4">
   <!-- CenterCameraOnArucoIterative: centre the camera on a marker until
        IsCameraCenteredOnAruco succeeds (closed loop, at most 8 passes).
-       Report Section 3.5.4, Figure 8.
        In:   target_id, offset, orientation_mode as in SearchAruco
              tolerance_h, tolerance_v [rad]  optional, default 0.05
        Out:  aruco_ids, aruco_poses, result_pose as in SearchAruco

@@ -1,39 +1,39 @@
 # bt_composer
 
-Tree execution server, BT Nodes and behaviour trees of the TIAGo pick-and-place stack, built on [BehaviorTree.ROS2](https://github.com/BehaviorTree/BehaviorTree.ROS2). Section numbers refer to the IFP report.
+Tree execution server, BT Nodes and behaviour trees of the TIAGo pick-and-place stack, built on [BehaviorTree.ROS2](https://github.com/BehaviorTree/BehaviorTree.ROS2).
 
-## Execution servers (Section 3.7)
+## Execution servers
 
 `bt_composer_node` is a `BT::TreeExecutionServer`. It loads the BT Node plugins and all tree XML files listed in `config/bt_composer.yaml`, and executes a tree on request through the ROS2 Action `btcpp_ros2_interfaces/action/ExecuteTree`.
 
 `launch/bt_composer.launch.xml` starts two instances:
 
 | Node | Action | Groot2 port | Use |
-|---|---|---|---|
-| `bt_action_server` | `/composer` | 1667 | use-case trees, e.g. `PickAndPlace` |
-| `bt_main_server` | `/composer_main` | 1669 | trees that call sub-trees with `ExecuteTree` (`NavigationTest`) |
+|---|---|---|
+| `bt_action_server` | 1667 | use-case trees, e.g. `PickAndPlace` |
+| `bt_main_server` | 1669 | trees that call sub-trees with `ExecuteTree` (`NavigationTest`) |
 
 A server runs one tree at a time and rejects new goals while a tree is running. A tree that uses `ExecuteTree` must therefore call its sub-trees on the *other* server, and `ExecuteTree` only works one level deep. `ExecuteTree` also returns only a string (`return_message`, `frame_id;x;y;yaw` for `result_pose`), so other outputs such as the detections don't come back to the caller. The composition therefore uses `<SubTree>`, which runs in the same tree and server and passes values through ports. `ExecuteTree` remains an additional feature, e.g. to start a top-level tree from outside.
 
 ## Behaviour trees (`behavior_trees/`)
 
-| Tree ID | File | Report | Purpose |
-|---|---|---|---|
-| `SearchAruco` | `search_aruco.xml` | 3.5.3, Fig. 3 | head pan 0 / ±0.7 rad, then base turns of 0.785 rad, until the target marker is detected |
-| `Look` | `look.xml` | Fig. A.1 | move the head, detect, select and transform the marker pose into `map` |
-| `CenterCameraAndExecute` | `center_camera_and_execute.xml` | 3.5.4, Fig. 4 | `CenterCamera` → `MoveHead` (pan 0, tilt) → `Spin` |
-| `CenterCameraOnAruco` | `center_camera_on_aruco.xml` | 3.5.4, Fig. 7 | open-loop centring from one detection |
-| `CenterCameraOnArucoIterative` | `center_camera_on_aruco_iterative.xml` | 3.5.4, Fig. 8 | centring with `IsCameraCenteredOnAruco` feedback (≤ 8 passes) |
-| `NavigateWithSpeedLimit` | `navigate_with_speed_limit.xml` | 3.6 | set the Nav2 speed limit, navigate, lift the limit (also on failure) |
-| `NavigationTest` | `navigation_test.xml` | 4.4, Fig. 10 | straightforward tree: search → navigate → centre, via `ExecuteTree` (run on `/composer_main`) |
-| `ApproachAruco` | `approach_aruco.xml` | 4.4, Fig. 11 | iterative tree: search → goal reached? → navigate (≤ 4 passes) |
-| `ApproachArucoStepwise` | `approach_aruco_stepwise.xml` | 4.4, Fig. 12 | stepwise tree: search → centre → goal reached? → 1 m step (≤ 12 passes) |
-| `SearchAndApproachArucoStepwise` | `search_and_approach_aruco_stepwise.xml` | 4.5 | `SearchAruco` followed by `ApproachArucoStepwise` |
-| `PickAruco` | `pick_aruco.xml` | 4.5 | prepare_grasp → detect → grasp pose above the marker → point-to-point → linear down → grip 40 % → linear up → home |
-| `PlaceObject` | `place_object.xml` | 4.5 | prepare_grasp → point-to-point → linear down → release → linear up → home |
-| `PickAndPlace` | `pick_and_place.xml` | 4.5, Fig. 16 | the full task |
+| Tree ID | File | Purpose |
+|---|---|---|
+| `SearchAruco` | `search_aruco.xml` | head pan 0 / ±0.7 rad, then base turns of 0.785 rad, until the target marker is detected |
+| `Look` | `look.xml` | move the head, detect, select and transform the marker pose into `map` |
+| `CenterCameraAndExecute` | `center_camera_and_execute.xml` | `CenterCamera` → `MoveHead` (pan 0, tilt) → `Spin` |
+| `CenterCameraOnAruco` | `center_camera_on_aruco.xml` | open-loop centring from one detection |
+| `CenterCameraOnArucoIterative` | `center_camera_on_aruco_iterative.xml` | centring with `IsCameraCenteredOnAruco` feedback (≤ 8 passes) |
+| `NavigateWithSpeedLimit` | `navigate_with_speed_limit.xml` | set the Nav2 speed limit, navigate, lift the limit (also on failure) |
+| `NavigationTest` | `navigation_test.xml` | straightforward tree: search → navigate → centre, via `ExecuteTree` (run on `/composer_main`) |
+| `ApproachAruco` | `approach_aruco.xml` | iterative tree: search → goal reached? → navigate (≤ 4 passes) |
+| `ApproachArucoStepwise` | `approach_aruco_stepwise.xml` | stepwise tree: search → centre → goal reached? → 1 m step (≤ 12 passes) |
+| `SearchAndApproachArucoStepwise` | `search_and_approach_aruco_stepwise.xml` | `SearchAruco` followed by `ApproachArucoStepwise` |
+| `PickAruco` | `pick_aruco.xml` | prepare_grasp → detect → grasp pose above the marker → point-to-point → linear down → grip 40 % → linear up → home |
+| `PlaceObject` | `place_object.xml` | prepare_grasp → point-to-point → linear down → release → linear up → home |
+| `PickAndPlace` | `pick_and_place.xml` | the full task |
 
-## Pick-and-place task (Section 4.5)
+## Pick-and-place task
 
 `PickAndPlace` runs the whole task as one `Sequence` of `<SubTree>` calls on the `composer` server; the parameters of every step are ports of the sub-tree in the XML:
 
@@ -58,27 +58,27 @@ With a headless launch, check in the launch log that all controllers (arm, gripp
 
 One plugin library per BT Node (`src/<name>.cpp` → `share/bt_composer/bt_plugins/lib<name>_plugin.so`). Every ROS BT Node needs its `action_name` / `service_name` / `topic_name` port set in the XML.
 
-| BT Node | Report | ROS2 interface | Ports |
-|---|---|---|---|
-| `MoveArmPointToPoint` | 3.3.1 | Action `arm_controller/follow_joint_trajectory` (MoveIt `plan()`) | `target_pose` (PoseStamped, optional) **or** `x y z roll pitch yaw`; `current_eef_pose` (in/out) |
-| `MoveArmCartesian` | 3.3.2 | Action `arm_controller/follow_joint_trajectory` (MoveIt `computeCartesianPath()`, ≥ 95 % of the path) | `dx dy dz`; `current_eef_pose` (in/out) |
-| `PlayMotion` | 3.3.3 | Action `play_motion2` | `move_name` (e.g. `home`, `prepare_grasp`) |
-| `Grip` | 3.3.4, 3.4 | Action `gripper_controller/follow_joint_trajectory` | `opening` (%, clamped to 0–100), `max_opening` (d_max in m, default 0.08 for the TIAGo gripper; set the calibrated value for the fin-ray gripper) |
-| `DetectAruco` | 3.5.1 | Action `get_aruco_pose` | `ids`, `poses` (out, camera frame) |
-| `SelectTransformPose` | 3.5.2 | Service `select_transform_pose` | `ids poses target_id target_frame_id`; `offset` (Pose, `x;y;z[;roll;pitch;yaw]`) or `offset_x/y/z`, `offset_roll/pitch/yaw`; `orientation_mode` (`grasp` default, `marker`, `planar` for Nav2); `pose` (out) |
-| `MoveHead` | 3.5.3 | Action `head_controller/follow_joint_trajectory` | `pan tilt` (rad) |
-| `Spin` | 3.5.3 | Action `spin` (Nav2) | `target_yaw` (rad), `duration` (s) |
-| `CenterCamera` | 3.5.4 | none (computation) | `pose` (marker as PoseStamped in `torso_lift_link`), `tilt_min tilt_max` (rad); `spin_yaw`, `tilt` (out) |
-| `IsCameraCenteredOnAruco` | 3.5.4 | none (condition) | `pose` (marker in the camera optical frame), `tolerance_h tolerance_v` (rad, default 0.05); `centering_error`, `centering_error_h`, `centering_error_v` (out). SUCCESS if \|atan2(x, z)\| ≤ tolerance_h and \|atan2(y, z)\| ≤ tolerance_v |
-| `NavigateToPose` | 3.6 | Action `navigate_to_pose` (Nav2) | `pose` (PoseStamped; literal `x;y;yaw`, `frame;x;y;yaw`, `x;y;z;roll;pitch;yaw` or `frame;x;y;z;roll;pitch;yaw`, default frame `map`) |
-| `SetSpeedLimit` | 3.6, 4.4 | Topic `speed_limit` (`nav2_msgs/SpeedLimit`) | `speed_limit`, `percentage` |
-| `IsPoseWithinTolerance` | 4.4 | none (condition) | `pose` (goal in `base_footprint`), `xy_tolerance` (m), `yaw_tolerance` (rad). Independent of the localisation |
-| `StepTowardPose` | 4.4 | tf only | `goal`, `step_distance` (m, default 1.0), `global_frame`, `robot_frame`; `step_pose`, `remaining`, `is_final` (out) |
-| `ExecuteTree` | 3.7 | Action `composer` (ExecuteTree) | `tree_id`, `payload`; `return_message` (out) |
+| BT Node | ROS2 interface | Ports |
+|---|---|---|
+| `MoveArmPointToPoint` | Action `arm_controller/follow_joint_trajectory` (MoveIt `plan()`) | `target_pose` (PoseStamped, optional) **or** `x y z roll pitch yaw`; `current_eef_pose` (in/out) |
+| `MoveArmCartesian` | Action `arm_controller/follow_joint_trajectory` (MoveIt `computeCartesianPath()`, ≥ 95 % of the path) | `dx dy dz`; `current_eef_pose` (in/out) |
+| `PlayMotion` | Action `play_motion2` | `move_name` (e.g. `home`, `prepare_grasp`) |
+| `Grip` | Action `gripper_controller/follow_joint_trajectory` | `opening` (%, clamped to 0–100), `max_opening` (d_max in m, default 0.08 for the TIAGo gripper; set the calibrated value for the fin-ray gripper) |
+| `DetectAruco` | Action `get_aruco_pose` | `ids`, `poses` (out, camera frame) |
+| `SelectTransformPose` | Service `select_transform_pose` | `ids poses target_id target_frame_id`; `offset` (Pose, `x;y;z[;roll;pitch;yaw]`) or `offset_x/y/z`, `offset_roll/pitch/yaw`; `orientation_mode` (`grasp` default, `marker`, `planar` for Nav2); `pose` (out) |
+| `MoveHead` | Action `head_controller/follow_joint_trajectory` | `pan tilt` (rad) |
+| `Spin` | Action `spin` (Nav2) | `target_yaw` (rad), `duration` (s) |
+| `CenterCamera` | none (computation) | `pose` (marker as PoseStamped in `torso_lift_link`), `tilt_min tilt_max` (rad); `spin_yaw`, `tilt` (out) |
+| `IsCameraCenteredOnAruco` | none (condition) | `pose` (marker in the camera optical frame), `tolerance_h tolerance_v` (rad, default 0.05); `centering_error`, `centering_error_h`, `centering_error_v` (out). SUCCESS if \|atan2(x, z)\| ≤ tolerance_h and \|atan2(y, z)\| ≤ tolerance_v |
+| `NavigateToPose` | Action `navigate_to_pose` (Nav2) | `pose` (PoseStamped; literal `x;y;yaw`, `frame;x;y;yaw`, `x;y;z;roll;pitch;yaw` or `frame;x;y;z;roll;pitch;yaw`, default frame `map`) |
+| `SetSpeedLimit` | Topic `speed_limit` (`nav2_msgs/SpeedLimit`) | `speed_limit`, `percentage` |
+| `IsPoseWithinTolerance` | none (condition) | `pose` (goal in `base_footprint`), `xy_tolerance` (m), `yaw_tolerance` (rad). Independent of the localisation |
+| `StepTowardPose` | tf only | `goal`, `step_distance` (m, default 1.0), `global_frame`, `robot_frame`; `step_pose`, `remaining`, `is_final` (out) |
+| `ExecuteTree` | Action `composer` (ExecuteTree) | `tree_id`, `payload`; `return_message` (out) |
 
 `include/bt_composer/pose_conversion.hpp` provides the string conversions for `Pose` / `PoseStamped` ports. Every header with such a port must include it.
 
-## Camera centring: open loop vs. iterative (Section 3.5.4)
+## Camera centring: open loop vs. iterative
 
 `CenterCameraOnAruco` centres the camera on a marker once (base rotation by `Spin`, tilt by `MoveHead`) and does not check the result. `CenterCameraOnArucoIterative` does the same first centring, then runs a feedback loop: it waits 1 s for the base to settle, detects the marker again, checks `IsCameraCenteredOnAruco` and, if the marker isn't centred, centres again from the fresh detection (at most 8 passes).
 
@@ -90,7 +90,7 @@ The main disturbance is the rotation of the base: Nav2 Spin stops at ≥ 0.4 rad
 
 The scripts send the trees to the `composer` server and measure against the Gazebo ground truth (`/ground_truth_odom`). Marker poses are read from the `<state>` block of `lab_room_aruco.world` at every run: save the world after moving a marker. Model `aruco_marker_250_6x6_N` shows ArUco ID N−1.
 
-Centring test (Section 4.3, Table 2): one run turns the base by `base_yaw`, runs `SearchAruco`, then the centring tree, and measures the error before and after with `/get_aruco_pose`.
+Centring test: one run turns the base by `base_yaw`, runs `SearchAruco`, then the centring tree, and measures the error before and after with `/get_aruco_pose`.
 
 ```bash
 ros2 run bt_composer center_camera_test_run.py --ros-args \
@@ -98,7 +98,7 @@ ros2 run bt_composer center_camera_test_run.py --ros-args \
 ros2 run bt_composer center_camera_test_summary.py ~/center_test/results.csv
 ```
 
-Navigation trees (Section 4.4, Table 3): the straightforward tree is measured with `navigation_test_run.py`, which sends the three sub-trees of `NavigationTest` one after the other. The iterative and stepwise trees are measured with `approach_test_run.py`; `approach_test_batch.py` relaunches a headless simulation for every run and resumes from the CSV.
+Navigation trees: the straightforward tree is measured with `navigation_test_run.py`, which sends the three sub-trees of `NavigationTest` one after the other. The iterative and stepwise trees are measured with `approach_test_run.py`; `approach_test_batch.py` relaunches a headless simulation for every run and resumes from the CSV.
 
 ```bash
 ros2 run bt_composer navigation_test_run.py --ros-args -p target_id:=1 -p run:=1

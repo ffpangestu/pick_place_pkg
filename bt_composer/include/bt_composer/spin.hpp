@@ -5,7 +5,7 @@
 
 using namespace BT;
 
-// Spin: rotate the base with the Nav2 Spin behaviour (odometry feedback). Report Section 3.5.3.
+// Spin: rotate the base with the Nav2 Spin behaviour (odometry feedback).
 // SUCCESS is reported while the base still coasts (about 50 % overshoot in simulation).
 class Spin : public RosActionNode<nav2_msgs::action::Spin>
 {

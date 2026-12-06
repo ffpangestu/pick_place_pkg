@@ -6,7 +6,7 @@
 
 using namespace BT;
 
-// DetectAruco: trigger one ArUco detection on the latest camera image. Report Section 3.5.1.
+// DetectAruco: trigger one ArUco detection on the latest camera image.
 class DetectAruco : public RosActionNode<aruco_pose::action::GetArucoPose>
 {
 public:

@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- CenterCameraOnAruco: centre the camera once on a marker that is in view (open loop).
-       Report Section 3.5.4, Figure 7.
        In:   target_id, offset, orientation_mode as in SearchAruco
        Out:  aruco_ids, aruco_poses, result_pose as in SearchAruco, from a detection after
              the centring

@@ -1,7 +1,6 @@
 <root BTCPP_format="4">
   <!-- ApproachArucoStepwise: stepwise tree, centre on the marker and drive at most
        step_distance towards the goal, until the goal is reached (at most 12 passes).
-       Report Section 4.4, Figure 12.
        In:   target_id, offset, orientation_mode as in SearchAruco (use planar)
              speed_limit  percent, for NavigateWithSpeedLimit
              xy_tolerance [m], yaw_tolerance [rad]  optional, default 0.25

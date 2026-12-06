@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- Look: point the head, detect markers, select the target and transform it into map.
-       Report Appendix A, Figure A.1.
        In:   pan, tilt [rad]; target_id, offset, orientation_mode as in SearchAruco
        Out:  aruco_ids, aruco_poses, result_pose as in SearchAruco
        Note: FAILURE if the target ID is not detected or cannot be transformed. -->

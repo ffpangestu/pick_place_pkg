@@ -7,7 +7,7 @@ H-DA robotics lab environment for the TIAGo Gazebo simulation (tiago_simulation)
 - `worlds/`: `lab_room`, `lab_room_aruco`, `lab_room_full`, `lab_room_full_bb`, `lab_room_tables`
 - `models/`: lab room, boxes and ArUco markers (`DICT_6X6_250`, IDs 0–3, 0.16 m)
 
-`lab_room_aruco` is the test environment of the report (Figure 6): marker ID 1 marks the
+`lab_room_aruco` is the pick-and-place test environment: marker ID 1 marks the
 pick table, ID 0 the can, ID 3 the home position and ID 2 the place table. The model
 `aruco_marker_250_6x6_N` shows ArUco ID N−1.
 

@@ -5,7 +5,7 @@
 
 using namespace BT;
 
-// ExecuteTree: execute a tree on a bt_composer server (action ExecuteTree). Report Section 3.7.
+// ExecuteTree: execute a tree on a bt_composer server (action ExecuteTree).
 // The server runs one tree at a time: point action_name at a different server than the one
 // running the calling tree. The tree parameters come from the payload, not from this node.
 class ExecuteTree : public RosActionNode<btcpp_ros2_interfaces::action::ExecuteTree>

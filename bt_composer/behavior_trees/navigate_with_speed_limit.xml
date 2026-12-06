@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- NavigateWithSpeedLimit: navigate to a pose with a Nav2 speed limit.
-       Report Sections 3.6 and 4.4.
        In:   pose         PoseStamped or "[frame_id;]x;y;yaw" (default frame map)
              speed_limit  percent of the maximum speed (0 = no limit)
        Note: the limit stays active in Nav2 until the next message, so it is lifted again

@@ -39,7 +39,7 @@ set(THIS_PACKAGE_DEPS
   ${aruco_pose_TARGETS}
 )
 
-# ---------------- Tree execution server (report Section 3.7) ----------------
+# ---------------- Tree execution server ----------------
 add_executable(bt_composer_node src/bt_composer.cpp)
 target_link_libraries(bt_composer_node ${THIS_PACKAGE_DEPS})
 
@@ -47,24 +47,24 @@ target_link_libraries(bt_composer_node ${THIS_PACKAGE_DEPS})
 # One shared library per BT Node: src/<name>.cpp -> lib<name>_plugin.so.
 # The server loads every plugin in share/bt_composer/bt_plugins (config/bt_composer.yaml).
 set(BT_PLUGINS
-  # Arm manipulation (Section 3.3) and end effector (Section 3.4)
+  # Arm manipulation and end effector
   move_arm_point_to_point
   move_arm_cartesian
   play_motion
   grip
-  # Object recognition (Section 3.5)
+  # Object recognition
   detect_aruco
   select_transform_pose
   move_head
   spin
   center_camera
   is_camera_centered_on_aruco
-  # Navigation (Section 3.6)
+  # Navigation
   navigate_to_pose
   set_speed_limit
   is_pose_within_tolerance
   step_toward_pose
-  # Tree composition (Section 3.7)
+  # Tree composition
   execute_tree
 )
 
@@ -91,7 +91,7 @@ install(TARGETS ${BT_PLUGIN_TARGETS}
   RUNTIME DESTINATION share/${PROJECT_NAME}/bt_plugins
 )
 
-# Measurement scripts of the simulation tests (report Sections 4.3 and 4.4)
+# Measurement scripts of the simulation tests
 install(PROGRAMS
   scripts/center_camera_test_run.py
   scripts/center_camera_test_summary.py

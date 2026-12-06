@@ -30,7 +30,7 @@ rosidl_get_typesupport_target(cpp_typesupport_target
   ${PROJECT_NAME} "rosidl_typesupport_cpp"
 )
 
-# ---------------- Detect: action server /get_aruco_pose (report Section 3.5.1) ----------------
+# ---------------- Detect: action server /get_aruco_pose ----------------
 add_executable(get_aruco_pose
   src/get_aruco_pose.cpp
   src/get_aruco_pose_node.cpp
@@ -59,7 +59,7 @@ target_link_libraries(get_aruco_pose
 )
 
 
-# ---------------- Select and Transform: service /select_transform_pose (Section 3.5.2) -------
+# ---------------- Select and Transform: service /select_transform_pose -------
 add_executable(select_transform_pose
   src/select_transform_pose.cpp
   src/select_transform_pose_node.cpp

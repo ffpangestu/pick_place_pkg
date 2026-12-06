@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- SearchAndApproachArucoStepwise: SearchAruco, then ApproachArucoStepwise.
-       Report Section 4.5, Figure 16.
        In:   as in ApproachArucoStepwise; unset optional inputs keep their node defaults
        Out:  result_pose  as in ApproachArucoStepwise -->
   <BehaviorTree ID="SearchAndApproachArucoStepwise">

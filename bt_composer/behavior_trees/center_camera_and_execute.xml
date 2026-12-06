@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- CenterCameraAndExecute: compute and execute one centring step (open loop).
-       Report Section 3.5.4, Figure 4.
        In:   pose  marker pose in torso_lift_link
        Note: the base turns by spin_yaw (Spin), the head goes to pan 0 and the computed tilt. -->
   <BehaviorTree ID="CenterCameraAndExecute">

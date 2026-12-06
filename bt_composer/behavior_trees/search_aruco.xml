@@ -1,6 +1,5 @@
 <root BTCPP_format="4">
   <!-- SearchAruco: turn head and base until the target marker is detected.
-       Report Section 3.5.3, Figure 3.
        In:   target_id         ArUco ID to search for (0 if unset)
              offset            "x;y;z[;roll;pitch;yaw]" in the marker frame (x/y in the marker
                                plane, z along its normal); unset = 0

@@ -1,7 +1,6 @@
 <root BTCPP_format="4">
   <!-- PickAruco: top grasp of the object next to a marker that is in view (no search).
        Prepare, detect, approach (point-to-point), lower (linear), grip, lift (linear), retreat.
-       Report Sections 3.3 and 4.5.
        In:   target_id  ArUco ID next to the object
        Note: offset "0;0.13;0.36" (marker frame, z up for a flat marker): the can stands
              0.13 m behind the marker; arm_tool_link 0.36 m above it puts the grasping frame

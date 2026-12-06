@@ -5,7 +5,7 @@
 
 using namespace BT;
 
-// SetSpeedLimit: publish a Nav2 speed limit. Report Sections 3.6 and 4.4.
+// SetSpeedLimit: publish a Nav2 speed limit.
 // The limit stays active until the next message; 0.0 removes it.
 class SetSpeedLimit : public RosTopicPubNode<nav2_msgs::msg::SpeedLimit>
 {

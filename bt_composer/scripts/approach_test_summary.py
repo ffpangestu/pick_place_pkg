@@ -5,8 +5,8 @@
   ros2 run bt_composer approach_test_summary.py [results.csv] \
       [--baseline ~/nav_test/results_calibrated.csv] [--n-per-id 5] [--latex]
 
-Baseline: the navigation test runs written by navigation_test_run.py (report Table 3). The first
---n-per-id rows per marker ID are used (the Table 3 set); time = t_search + t_nav + t_center,
+Baseline: the navigation test runs written by navigation_test_run.py. The first
+--n-per-id rows per marker ID are used; time = t_search + t_nav + t_center,
 one navigate goal per run. The other rows come from approach_test_run.py.
 
 Accuracy is measured against the true goal 1.5 m in front of the marker (Gazebo ground truth):

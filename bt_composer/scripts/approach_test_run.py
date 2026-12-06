@@ -2,7 +2,7 @@
 """One run of the approach comparison test in simulation, measured against the Gazebo ground truth.
 
 Compares the closed-loop approach trees with the straightforward navigation test
-(navigation_test_run.py, report Table 3):
+(navigation_test_run.py):
 
   ApproachAruco          iterative: search -> goal reached? -> navigate to the full goal (<= 4 passes)
   ApproachArucoStepwise  stepwise:  search -> centre -> goal reached? -> step <= 1 m (<= 12 passes)
