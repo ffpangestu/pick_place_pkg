@@ -1,0 +1,17 @@
+<root BTCPP_format="4">
+  <!-- SearchAndApproachArucoStepwise: SearchAruco, then ApproachArucoStepwise.
+       Report Section 4.5, Figure 16.
+       In:   as in ApproachArucoStepwise; unset optional inputs keep their node defaults
+       Out:  result_pose  as in ApproachArucoStepwise -->
+  <BehaviorTree ID="SearchAndApproachArucoStepwise">
+    <Sequence>
+      <SubTree ID="SearchAruco" target_id="{target_id}" offset="{offset}"
+               orientation_mode="{orientation_mode}"/>
+      <SubTree ID="ApproachArucoStepwise" target_id="{target_id}" offset="{offset}"
+               orientation_mode="{orientation_mode}" speed_limit="{speed_limit}"
+               step_distance="{step_distance}"
+               xy_tolerance="{xy_tolerance}" yaw_tolerance="{yaw_tolerance}"
+               result_pose="{result_pose}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

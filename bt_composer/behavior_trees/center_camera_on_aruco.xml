@@ -1,0 +1,31 @@
+<root BTCPP_format="4">
+  <!-- CenterCameraOnAruco: centre the camera once on a marker that is in view (open loop).
+       Report Section 3.5.4, Figure 7.
+       In:   target_id, offset, orientation_mode as in SearchAruco
+       Out:  aruco_ids, aruco_poses, result_pose as in SearchAruco, from a detection after
+             the centring
+       Note: torso_lift_link is used for the centring because it does not move with the head. -->
+  <BehaviorTree ID="CenterCameraOnAruco">
+    <Sequence>
+      <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+      <SelectTransformPose service_name="select_transform_pose"
+                           ids="{aruco_ids}" poses="{aruco_poses}"
+                           target_id="{target_id}" target_frame_id="torso_lift_link"
+                           orientation_mode="marker"
+                           pose="{marker_pose}"/>
+      <SubTree ID="CenterCameraAndExecute" pose="{marker_pose}"/>
+
+      <!-- Detect again with the camera centred on the marker -->
+      <RetryUntilSuccessful num_attempts="3">
+        <Sequence>
+          <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+          <SelectTransformPose service_name="select_transform_pose"
+                               ids="{aruco_ids}" poses="{aruco_poses}"
+                               target_id="{target_id}" target_frame_id="map"
+                               offset="{offset}" orientation_mode="{orientation_mode}"
+                               pose="{result_pose}"/>
+        </Sequence>
+      </RetryUntilSuccessful>
+    </Sequence>
+  </BehaviorTree>
+</root>

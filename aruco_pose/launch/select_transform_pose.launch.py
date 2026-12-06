@@ -9,13 +9,13 @@ def generate_launch_description():
 
     declare_use_sim_time = DeclareLaunchArgument(
         'use_sim_time',
-        default_value='false',
+        default_value='true',
         description='Use simulation (Gazebo) clock if true'
     )
 
     select_transform_pose_node = Node(
         package='aruco_pose',
-        executable='select_transform_pose_node',
+        executable='select_transform_pose',
         name='select_transform_pose',
         output='screen',
         emulate_tty=True,

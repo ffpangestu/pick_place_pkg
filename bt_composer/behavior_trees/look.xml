@@ -1,0 +1,18 @@
+<root BTCPP_format="4">
+  <!-- Look: point the head, detect markers, select the target and transform it into map.
+       Report Appendix A, Figure A.1.
+       In:   pan, tilt [rad]; target_id, offset, orientation_mode as in SearchAruco
+       Out:  aruco_ids, aruco_poses, result_pose as in SearchAruco
+       Note: FAILURE if the target ID is not detected or cannot be transformed. -->
+  <BehaviorTree ID="Look">
+    <Sequence>
+      <MoveHead pan="{pan}" tilt="{tilt}" action_name="head_controller/follow_joint_trajectory"/>
+      <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+      <SelectTransformPose service_name="select_transform_pose"
+                           ids="{aruco_ids}" poses="{aruco_poses}"
+                           target_id="{target_id}" target_frame_id="map"
+                           offset="{offset}" orientation_mode="{orientation_mode}"
+                           pose="{result_pose}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

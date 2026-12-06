@@ -1,30 +1,46 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>bt_composer</name>
-  <version>0.3.0</version>
+  <version>1.0.0</version>
   <description>
-  Examples related to behaviortree_ros2
+    Behaviour tree execution server (bt_composer_node), BT Nodes and behaviour trees of the
+    TIAGo pick-and-place stack: arm manipulation (MoveIt2, PlayMotion2, gripper), object
+    recognition (ArUco detection, search, camera centring), navigation (Nav2) and tree
+    composition. Includes the measurement scripts of the simulation tests.
   </description>
-
   <maintainer email="firstka.pangestu@stud.h-da.de">Firstka Pangestu</maintainer>
-  <license>MIT</license>
+  <license>Apache-2.0</license>
   <author>Firstka Pangestu</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <depend>behaviortree_ros2</depend>
   <depend>btcpp_ros2_interfaces</depend>
-
-  <depend>std_msgs</depend>
-  <depend>std_srvs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>control_msgs</depend>
   <depend>trajectory_msgs</depend>
   <depend>nav2_msgs</depend>
   <depend>play_motion2_msgs</depend>
-
   <depend>moveit_ros_planning_interface</depend>
   <depend>tf2</depend>
-  <depend>tf2_eigen</depend>
-
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
   <depend>aruco_pose</depend>
+
+  <!-- launch/simulation.launch.xml -->
+  <exec_depend>tiago_gazebo</exec_depend>
+  <exec_depend>h_da_gazebo_worlds</exec_depend>
+
+  <!-- scripts/*.py (measurement scripts) -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>lifecycle_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

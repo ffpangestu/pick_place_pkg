@@ -1,8 +1,15 @@
+#pragma once
+
 #include "behaviortree_ros2/bt_action_node.hpp"
 #include "nav2_msgs/action/navigate_to_pose.hpp"
 
+#include <string>
+#include "bt_composer/pose_conversion.hpp"
+
 using namespace BT;
 
+// NavigateToPose: send one goal to Nav2 navigate_to_pose. Report Section 3.6.
+// Waypoint following = one NavigateToPose per waypoint.
 class NavigateToPose : public RosActionNode<nav2_msgs::action::NavigateToPose>
 {
 public:
@@ -13,7 +20,8 @@ public:
 
   static BT::PortsList providedPorts()
   {
-    return providedBasicPorts({ InputPort<double>("x"), InputPort<double>("y") });
+    return providedBasicPorts({ InputPort<geometry_msgs::msg::PoseStamped>(
+        "pose", "Goal pose (e.g. output of SelectTransformPose); empty frame_id = map") });
   }
 
   bool setGoal(Goal& goal) override;

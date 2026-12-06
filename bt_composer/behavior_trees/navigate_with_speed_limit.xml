@@ -1,0 +1,21 @@
+<root BTCPP_format="4">
+  <!-- NavigateWithSpeedLimit: navigate to a pose with a Nav2 speed limit.
+       Report Sections 3.6 and 4.4.
+       In:   pose         PoseStamped or "[frame_id;]x;y;yaw" (default frame map)
+             speed_limit  percent of the maximum speed (0 = no limit)
+       Note: the limit stays active in Nav2 until the next message, so it is lifted again
+             also when the navigation fails (the tree then returns FAILURE). -->
+  <BehaviorTree ID="NavigateWithSpeedLimit">
+    <Fallback>
+      <Sequence>
+        <SetSpeedLimit speed_limit="{speed_limit}" percentage="true" topic_name="speed_limit"/>
+        <NavigateToPose pose="{pose}" action_name="navigate_to_pose"/>
+        <SetSpeedLimit speed_limit="0.0" percentage="true" topic_name="speed_limit"/>
+      </Sequence>
+      <Sequence>
+        <SetSpeedLimit speed_limit="0.0" percentage="true" topic_name="speed_limit"/>
+        <AlwaysFailure/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+</root>

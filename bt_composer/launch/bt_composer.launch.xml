@@ -1,5 +1,13 @@
 <launch>
-  <node pkg="bt_composer" exec="bt_composer_node" output="screen">
+  <!-- Worker server: action "composer" -->
+  <node pkg="bt_composer" exec="bt_composer_node" name="bt_action_server" output="screen">
     <param from="$(find-pkg-share bt_composer)/config/bt_composer.yaml"/>
+    <param name="use_sim_time" value="true"/>
+  </node>
+
+  <!-- Main server: action "composer_main", runs composition trees (ExecuteTree BT Node) -->
+  <node pkg="bt_composer" exec="bt_composer_node" name="bt_main_server" output="screen">
+    <param from="$(find-pkg-share bt_composer)/config/bt_composer.yaml"/>
+    <param name="use_sim_time" value="true"/>
   </node>
 </launch>

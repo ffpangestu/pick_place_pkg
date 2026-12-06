@@ -8,7 +8,6 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    # Change 'aruco_pose' to your actual package name if different.
     default_config = os.path.join(
         get_package_share_directory('aruco_pose'),
         'config',
@@ -21,15 +20,26 @@ def generate_launch_description():
         description='Path to the YAML file with node parameters'
     )
 
+    use_sim_time_arg = DeclareLaunchArgument(
+        'use_sim_time',
+        default_value='true',
+        description='Use simulation (Gazebo) clock if true'
+    )
+
+    # The node name must match the top-level key in aruco_params.yaml.
     get_pose_node = Node(
         package='aruco_pose',
         executable='get_aruco_pose',
         name='get_aruco_pose',
         output='screen',
-        parameters=[LaunchConfiguration('config_file')],
+        parameters=[
+            LaunchConfiguration('config_file'),
+            {'use_sim_time': LaunchConfiguration('use_sim_time')},
+        ],
     )
 
     return LaunchDescription([
         config_arg,
+        use_sim_time_arg,
         get_pose_node,
     ])

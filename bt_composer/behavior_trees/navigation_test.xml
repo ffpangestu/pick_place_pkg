@@ -1,0 +1,25 @@
+<root BTCPP_format="4">
+  <!-- NavigationTest: straightforward tree, one pass of search, navigate to 1.5 m in front
+       of the marker, centre. Report Section 4.4, Figure 10.
+       In:   target_id  wall marker (ID 1 or 2 in lab_room_aruco)
+       Note: runs on /composer_main and calls its sub-trees on /composer via ExecuteTree:
+             ros2 action send_goal /composer_main btcpp_ros2_interfaces/action/ExecuteTree \
+               "{target_tree: NavigationTest, payload: 'target_id=1'}"
+             The measured runs use scripts/navigation_test_run.py. -->
+  <BehaviorTree ID="NavigationTest">
+    <Sequence>
+      <!-- Goal 1.5 m along the marker normal, turned 180 deg to face the wall -->
+      <Script code="aruco_payload := 'target_id=' + target_id + ',offset=0.0;0.0;1.5;0.0;3.14159;0.0,orientation_mode=planar'"/>
+
+      <ExecuteTree tree_id="SearchAruco" action_name="composer" payload="{aruco_payload}"
+                   return_message="{search_pose}"/>
+
+      <!-- search_pose is "map;x;y;yaw" -->
+      <Script code="nav_payload := 'pose=' + search_pose + ',speed_limit=20.0'"/>
+      <ExecuteTree tree_id="NavigateWithSpeedLimit" action_name="composer" payload="{nav_payload}"/>
+
+      <ExecuteTree tree_id="CenterCameraOnAruco" action_name="composer" payload="{aruco_payload}"
+                   return_message="{center_pose}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

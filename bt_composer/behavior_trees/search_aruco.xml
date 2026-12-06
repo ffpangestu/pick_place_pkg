@@ -1,0 +1,35 @@
+<root BTCPP_format="4">
+  <!-- SearchAruco: turn head and base until the target marker is detected.
+       Report Section 3.5.3, Figure 3.
+       In:   target_id         ArUco ID to search for (0 if unset)
+             offset            "x;y;z[;roll;pitch;yaw]" in the marker frame (x/y in the marker
+                               plane, z along its normal); unset = 0
+             orientation_mode  grasp (default) | marker | planar (use planar for Nav2 goals)
+       Out:  aruco_ids, aruco_poses  detections (camera frame)
+             result_pose       marker pose + offset in map
+       Note: per base heading the head looks at pan 0, +0.7, -0.7 rad (Look), then the base
+             turns 0.785 rad; 8 attempts = one full turn. -->
+  <BehaviorTree ID="SearchAruco">
+    <RetryUntilSuccessful num_attempts="8">
+      <Fallback>
+        <SubTree ID="Look" pan="0.0" tilt="0.0"
+                 target_id="{target_id}" offset="{offset}"
+                 orientation_mode="{orientation_mode}" result_pose="{result_pose}"
+                 aruco_ids="{aruco_ids}" aruco_poses="{aruco_poses}"/>
+        <SubTree ID="Look" pan="0.7" tilt="0.0"
+                 target_id="{target_id}" offset="{offset}"
+                 orientation_mode="{orientation_mode}" result_pose="{result_pose}"
+                 aruco_ids="{aruco_ids}" aruco_poses="{aruco_poses}"/>
+        <SubTree ID="Look" pan="-0.7" tilt="0.0"
+                 target_id="{target_id}" offset="{offset}"
+                 orientation_mode="{orientation_mode}" result_pose="{result_pose}"
+                 aruco_ids="{aruco_ids}" aruco_poses="{aruco_poses}"/>
+        <Sequence>
+          <MoveHead pan="0.0" tilt="0.0" action_name="head_controller/follow_joint_trajectory"/>
+          <Spin target_yaw="0.785" duration="10" action_name="spin"/>
+          <AlwaysFailure/>
+        </Sequence>
+      </Fallback>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+</root>

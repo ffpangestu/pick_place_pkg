@@ -30,6 +30,5 @@ void Spin::onHalt()
   RCLCPP_INFO(logger(), "%s: onHalt", name().c_str());
 }
 
-// Plugin registration.
-// The class Spin will self register with name  "Spin".
+// Plugin registration: registers the class Spin as "Spin".
 CreateRosNodePlugin(Spin, "Spin");

@@ -1,8 +1,9 @@
 #include "bt_composer/detect_aruco.hpp"
 #include "behaviortree_ros2/plugins.hpp"
 
-bool DetectAruco::setGoal(RosActionNode::Goal& goal)
+bool DetectAruco::setGoal(RosActionNode::Goal& /*goal*/)
 {
+  // The goal of GetArucoPose is empty: it only triggers one detection.
   return true;
 }
 
@@ -51,6 +52,5 @@ void DetectAruco::onHalt()
   RCLCPP_INFO(logger(), "%s: onHalt", name().c_str());
 }
 
-// Plugin registration.
-// The class DetectAruco will self register with name  "DetectAruco".
+// Plugin registration: registers the class DetectAruco as "DetectAruco".
 CreateRosNodePlugin(DetectAruco, "DetectAruco");

@@ -18,7 +18,7 @@ find_package(cv_bridge REQUIRED)
 find_package(OpenCV REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 
-# ---------------- Action interface generation ----------------
+# ---------------- Interface generation ----------------
 rosidl_generate_interfaces(${PROJECT_NAME}
   "action/GetArucoPose.action"
   "srv/SelectTransform.srv"
@@ -30,7 +30,7 @@ rosidl_get_typesupport_target(cpp_typesupport_target
   ${PROJECT_NAME} "rosidl_typesupport_cpp"
 )
 
-# ---------------- Executable ----------------
+# ---------------- Detect: action server /get_aruco_pose (report Section 3.5.1) ----------------
 add_executable(get_aruco_pose
   src/get_aruco_pose.cpp
   src/get_aruco_pose_node.cpp
@@ -48,7 +48,6 @@ ament_target_dependencies(get_aruco_pose
   geometry_msgs
   sensor_msgs
   tf2
-  tf2_ros
   tf2_geometry_msgs
   cv_bridge
   OpenCV
@@ -60,33 +59,31 @@ target_link_libraries(get_aruco_pose
 )
 
 
-add_executable(select_transform_pose_node
+# ---------------- Select and Transform: service /select_transform_pose (Section 3.5.2) -------
+add_executable(select_transform_pose
   src/select_transform_pose.cpp
   src/select_transform_pose_node.cpp
 )
 
-target_include_directories(select_transform_pose_node PRIVATE
+target_include_directories(select_transform_pose PRIVATE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include>
 )
 
-ament_target_dependencies(select_transform_pose_node
+ament_target_dependencies(select_transform_pose
   rclcpp
+  tf2
   tf2_ros
   tf2_geometry_msgs
   geometry_msgs
 )
 
-target_link_libraries(select_transform_pose_node
+target_link_libraries(select_transform_pose
   ${cpp_typesupport_target}
 )
 
-install(TARGETS select_transform_pose_node
-  DESTINATION lib/${PROJECT_NAME}
-)
-
 # ---------------- Install ----------------
-install(TARGETS get_aruco_pose
+install(TARGETS get_aruco_pose select_transform_pose
   DESTINATION lib/${PROJECT_NAME}
 )
 

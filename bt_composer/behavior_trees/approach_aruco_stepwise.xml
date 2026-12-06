@@ -1,0 +1,43 @@
+<root BTCPP_format="4">
+  <!-- ApproachArucoStepwise: stepwise tree, centre on the marker and drive at most
+       step_distance towards the goal, until the goal is reached (at most 12 passes).
+       Report Section 4.4, Figure 12.
+       In:   target_id, offset, orientation_mode as in SearchAruco (use planar)
+             speed_limit  percent, for NavigateWithSpeedLimit
+             xy_tolerance [m], yaw_tolerance [rad]  optional, default 0.25
+             step_distance [m]  optional, default 1.0
+       Out:  result_pose  goal in map from the last detection
+       Note: the goal is re-estimated after every step, from closer and closer. A 1 m step
+             covers about 0.75 m (Nav2 goal tolerance), so about 8 steps are needed from 6 m. -->
+  <BehaviorTree ID="ApproachArucoStepwise">
+    <RetryUntilSuccessful num_attempts="12">
+      <Sequence>
+        <!-- After a step the marker can be at the edge of the view: find it again -->
+        <SubTree ID="SearchAruco" target_id="{target_id}" offset="{offset}"
+                 orientation_mode="{orientation_mode}"/>
+        <SubTree ID="CenterCameraOnAruco" target_id="{target_id}" offset="{offset}"
+                 orientation_mode="{orientation_mode}"
+                 aruco_ids="{aruco_ids}" aruco_poses="{aruco_poses}" result_pose="{result_pose}"/>
+        <Fallback>
+          <!-- Goal reached? -->
+          <Sequence>
+            <SelectTransformPose service_name="select_transform_pose"
+                                 ids="{aruco_ids}" poses="{aruco_poses}"
+                                 target_id="{target_id}" target_frame_id="base_footprint"
+                                 offset="{offset}" orientation_mode="{orientation_mode}"
+                                 pose="{goal_from_robot}"/>
+            <IsPoseWithinTolerance pose="{goal_from_robot}"
+                                   xy_tolerance="{xy_tolerance}" yaw_tolerance="{yaw_tolerance}"/>
+          </Sequence>
+          <!-- Not reached: one step towards the goal, then the next pass -->
+          <Sequence>
+            <StepTowardPose goal="{result_pose}" step_distance="{step_distance}"
+                            step_pose="{step_pose}"/>
+            <SubTree ID="NavigateWithSpeedLimit" pose="{step_pose}" speed_limit="{speed_limit}"/>
+            <AlwaysFailure/>
+          </Sequence>
+        </Fallback>
+      </Sequence>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+</root>

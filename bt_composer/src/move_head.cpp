@@ -37,6 +37,5 @@ void MoveHead::onHalt()
   RCLCPP_INFO(logger(), "%s: onHalt", name().c_str());
 }
 
-// Plugin registration.
-// The class MoveHead will self register with name  "MoveHead".
+// Plugin registration: registers the class MoveHead as "MoveHead".
 CreateRosNodePlugin(MoveHead, "MoveHead");

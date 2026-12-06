@@ -11,9 +11,6 @@
 #include "sensor_msgs/msg/image.hpp"
 #include "sensor_msgs/msg/camera_info.hpp"
 
-#include "tf2_ros/buffer.h"
-#include "tf2_ros/transform_listener.h"
-
 #include <opencv2/opencv.hpp>
 #include <opencv2/aruco.hpp>
 
@@ -32,6 +29,7 @@ private:
   void cameraInfoCallback(const sensor_msgs::msg::CameraInfo::SharedPtr msg);
   void imageCallback(const sensor_msgs::msg::Image::SharedPtr msg);
   static std::string strip_leading_slash(const std::string & frame_id);
+  static bool dictionary_from_name(const std::string & name, int & dictionary_id);
 
   // ---------------- ArUco pose computation ----------------
   bool compute_poses_from_latest_image(
@@ -52,9 +50,6 @@ private:
   void execute_action(const std::shared_ptr<GoalHandlePose> goal_handle);
 
   // ---------------- Members ----------------
-  tf2_ros::Buffer tf_buffer_;
-  tf2_ros::TransformListener tf_listener_;
-
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr image_sub_;
   rclcpp::Subscription<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_sub_;
   rclcpp_action::Server<GetArucoPose>::SharedPtr action_server_;
@@ -70,10 +65,9 @@ private:
   std::string camera_frame_;
 
   double marker_size_;
-  int marker_id_;
+  std::string dictionary_name_;
   std::string image_topic_;
   std::string camera_info_topic_;
-  std::string target_frame_;
 };
 
 #endif  // ARUCO_POSE__GET_ARUCO_POSE_HPP_

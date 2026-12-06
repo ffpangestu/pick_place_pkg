@@ -1,0 +1,60 @@
+<root BTCPP_format="4">
+  <!-- CenterCameraOnArucoIterative: centre the camera on a marker until
+       IsCameraCenteredOnAruco succeeds (closed loop, at most 8 passes).
+       Report Section 3.5.4, Figure 8.
+       In:   target_id, offset, orientation_mode as in SearchAruco
+             tolerance_h, tolerance_v [rad]  optional, default 0.05
+       Out:  aruco_ids, aruco_poses, result_pose as in SearchAruco
+             centering_error [rad]  from the last check
+       Note: needed because the base coasts after Spin and overshoots by about 50 %. -->
+  <BehaviorTree ID="CenterCameraOnArucoIterative">
+    <Sequence>
+      <!-- 1. First centring, as in CenterCameraOnAruco -->
+      <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+      <SelectTransformPose service_name="select_transform_pose"
+                           ids="{aruco_ids}" poses="{aruco_poses}"
+                           target_id="{target_id}" target_frame_id="torso_lift_link"
+                           orientation_mode="marker"
+                           pose="{marker_pose}"/>
+      <SubTree ID="CenterCameraAndExecute" pose="{marker_pose}"/>
+
+      <!-- 2. Check in the camera frame; centre again until centred -->
+      <RetryUntilSuccessful num_attempts="8">
+        <Sequence>
+          <!-- Let the base settle: Spin reports SUCCESS while the base is still turning -->
+          <Sleep msec="1000"/>
+          <RetryUntilSuccessful num_attempts="3">
+            <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+          </RetryUntilSuccessful>
+          <SelectTransformPose service_name="select_transform_pose"
+                               ids="{aruco_ids}" poses="{aruco_poses}"
+                               target_id="{target_id}"
+                               target_frame_id="head_front_camera_color_optical_frame"
+                               orientation_mode="marker"
+                               pose="{marker_camera_pose}"/>
+          <Fallback>
+            <IsCameraCenteredOnAruco pose="{marker_camera_pose}"
+                                     tolerance_h="{tolerance_h}" tolerance_v="{tolerance_v}"
+                                     centering_error="{centering_error}"/>
+            <Sequence>
+              <SelectTransformPose service_name="select_transform_pose"
+                                   ids="{aruco_ids}" poses="{aruco_poses}"
+                                   target_id="{target_id}" target_frame_id="torso_lift_link"
+                                   orientation_mode="marker"
+                                   pose="{marker_pose}"/>
+              <SubTree ID="CenterCameraAndExecute" pose="{marker_pose}"/>
+              <AlwaysFailure/>
+            </Sequence>
+          </Fallback>
+        </Sequence>
+      </RetryUntilSuccessful>
+
+      <!-- 3. Result from the last detection -->
+      <SelectTransformPose service_name="select_transform_pose"
+                           ids="{aruco_ids}" poses="{aruco_poses}"
+                           target_id="{target_id}" target_frame_id="map"
+                           offset="{offset}" orientation_mode="{orientation_mode}"
+                           pose="{result_pose}"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

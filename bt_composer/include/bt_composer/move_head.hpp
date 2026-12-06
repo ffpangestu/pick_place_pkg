@@ -1,8 +1,12 @@
+#pragma once
+
 #include "behaviortree_ros2/bt_action_node.hpp"
 #include "control_msgs/action/follow_joint_trajectory.hpp"
 
 using namespace BT;
 
+// MoveHead: move the head to a pan/tilt position (joint motion, 2 s, no planner).
+// Report Section 3.5.3.
 class MoveHead : public RosActionNode<control_msgs::action::FollowJointTrajectory>
 {
 public:
@@ -13,7 +17,8 @@ public:
 
   static BT::PortsList providedPorts()
   {
-    return providedBasicPorts({ InputPort<double>("pan"), InputPort<double>("tilt") });
+    return providedBasicPorts({ InputPort<double>("pan", "Head pan, head_1_joint (rad)"),
+                                InputPort<double>("tilt", "Head tilt, head_2_joint (rad, > 0 up)") });
   }
 
   bool setGoal(Goal& goal) override;

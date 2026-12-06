@@ -2,33 +2,35 @@
 
 #include <cmath>
 #include <algorithm>
+#include <map>
 
 #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
 #include "tf2/LinearMath/Quaternion.h"
-#include "tf2/LinearMath/Matrix3x3.h"
 #include "cv_bridge/cv_bridge.h"
 
 using std::placeholders::_1;
 using std::placeholders::_2;
 
 GetArucoPoseActionServer::GetArucoPoseActionServer()
-: Node("aruco_pose_node"),
-  tf_buffer_(this->get_clock()),
-  tf_listener_(tf_buffer_)
+: Node("aruco_pose_node")
 {
-  this->declare_parameter<double>("marker_size", 0.05);
-  this->declare_parameter<int>("marker_id", 584);
+  this->declare_parameter<double>("marker_size", 0.16);
+  this->declare_parameter<std::string>("dictionary", "DICT_6X6_250");
   this->declare_parameter<std::string>("image_topic", "/head_front_camera/rgb/image_raw");
   this->declare_parameter<std::string>("camera_info_topic", "/head_front_camera/rgb/camera_info");
-  this->declare_parameter<std::string>("target_frame", "base_footprint");
 
   marker_size_ = this->get_parameter("marker_size").as_double();
-  marker_id_ = this->get_parameter("marker_id").as_int();
+  dictionary_name_ = this->get_parameter("dictionary").as_string();
   image_topic_ = this->get_parameter("image_topic").as_string();
   camera_info_topic_ = this->get_parameter("camera_info_topic").as_string();
-  target_frame_ = this->get_parameter("target_frame").as_string();
 
-  aruco_dict_ = cv::aruco::getPredefinedDictionary(cv::aruco::DICT_6X6_250);
+  int dictionary_id = cv::aruco::DICT_6X6_250;
+  if (!dictionary_from_name(dictionary_name_, dictionary_id)) {
+    RCLCPP_ERROR(this->get_logger(),
+      "Unknown ArUco dictionary '%s', falling back to DICT_6X6_250.", dictionary_name_.c_str());
+    dictionary_name_ = "DICT_6X6_250";
+  }
+  aruco_dict_ = cv::aruco::getPredefinedDictionary(dictionary_id);
   aruco_params_ = cv::aruco::DetectorParameters::create();
 
   auto qos = rclcpp::QoS(rclcpp::KeepLast(10)).best_effort();
@@ -154,42 +156,43 @@ bool GetArucoPoseActionServer::compute_poses_from_latest_image(
     q_marker.normalize();
     marker_pose.pose.orientation = tf2::toMsg(q_marker);
 
-    // Transform into target frame
-    geometry_msgs::msg::PoseStamped measured_pose_in_target;
-    try {
-      measured_pose_in_target = tf_buffer_.transform(
-        marker_pose, target_frame_, tf2::durationFromSec(1.0));
-    } catch (const tf2::TransformException & ex) {
-      // Skip this marker on transform failure, continue with the rest
-      RCLCPP_WARN(this->get_logger(), "TF transform failed for marker %d: %s", ids[idx], ex.what());
-      continue;
-    }
-
-    // Orient gripper: TCP facing down (roll=PI), yaw offset -90deg from marker
-    tf2::Quaternion q_measured;
-    tf2::fromMsg(measured_pose_in_target.pose.orientation, q_measured);
-    double roll, pitch, yaw;
-    tf2::Matrix3x3(q_measured).getRPY(roll, pitch, yaw);
-    double grasp_yaw = yaw - M_PI_2;
-
-    tf2::Quaternion q_grasp;
-    q_grasp.setRPY(M_PI, 0.0, grasp_yaw);
-    q_grasp.normalize();
-
-    geometry_msgs::msg::PoseStamped grasp_pose = measured_pose_in_target;
-    grasp_pose.header.frame_id = target_frame_;
-    grasp_pose.header.stamp = this->now();
-    grasp_pose.pose.orientation = tf2::toMsg(q_grasp);
-
+    // The pose stays in the camera frame (stamped with the image time).
+    // Selection and transformation into the target frame are done by the
+    // select_transform_pose service.
     ids_out.push_back(ids[idx]);
-    poses_out.push_back(grasp_pose);
+    poses_out.push_back(marker_pose);
   }
 
-  if (ids_out.empty()) {
-    error_msg = "All Marker Transforms failed.";
+  return true;
+}
+
+bool GetArucoPoseActionServer::dictionary_from_name(const std::string & name, int & dictionary_id)
+{
+  static const std::map<std::string, int> dictionaries = {
+    {"DICT_4X4_50", cv::aruco::DICT_4X4_50},
+    {"DICT_4X4_100", cv::aruco::DICT_4X4_100},
+    {"DICT_4X4_250", cv::aruco::DICT_4X4_250},
+    {"DICT_4X4_1000", cv::aruco::DICT_4X4_1000},
+    {"DICT_5X5_50", cv::aruco::DICT_5X5_50},
+    {"DICT_5X5_100", cv::aruco::DICT_5X5_100},
+    {"DICT_5X5_250", cv::aruco::DICT_5X5_250},
+    {"DICT_5X5_1000", cv::aruco::DICT_5X5_1000},
+    {"DICT_6X6_50", cv::aruco::DICT_6X6_50},
+    {"DICT_6X6_100", cv::aruco::DICT_6X6_100},
+    {"DICT_6X6_250", cv::aruco::DICT_6X6_250},
+    {"DICT_6X6_1000", cv::aruco::DICT_6X6_1000},
+    {"DICT_7X7_50", cv::aruco::DICT_7X7_50},
+    {"DICT_7X7_100", cv::aruco::DICT_7X7_100},
+    {"DICT_7X7_250", cv::aruco::DICT_7X7_250},
+    {"DICT_7X7_1000", cv::aruco::DICT_7X7_1000},
+    {"DICT_ARUCO_ORIGINAL", cv::aruco::DICT_ARUCO_ORIGINAL},
+  };
+
+  auto it = dictionaries.find(name);
+  if (it == dictionaries.end()) {
     return false;
   }
-
+  dictionary_id = it->second;
   return true;
 }
 

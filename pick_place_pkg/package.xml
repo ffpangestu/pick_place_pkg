@@ -1,17 +1,18 @@
 <?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>pick_place_pkg</name>
-  <version>0.0.1</version>
-  <description>TODO</description>
+  <version>1.0.0</version>
+  <description>Metapackage of the TIAGo pick-and-place stack</description>
   <maintainer email="firstka.pangestu@stud.h-da.de">Firstka Pangestu</maintainer>
+  <license>Apache-2.0</license>
+  <author>Firstka Pangestu</author>
 
-  <license>Apache License 2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <buildtool_depend>ament_cmake_auto</buildtool_depend>
-
-  <depend>h_da_gazebo_worlds</depend>
-  <depend>bt_composer</depend>
   <depend>aruco_pose</depend>
+  <depend>bt_composer</depend>
+  <depend>h_da_gazebo_worlds</depend>
 
   <export>
     <build_type>ament_cmake</build_type>

@@ -3,11 +3,18 @@
 
 bool NavigateToPose::setGoal(RosActionNode::Goal& goal)
 {
-  auto x = getInput<double>("x");
-  auto y = getInput<double>("y");
-  goal.pose.pose.position.x = x.value();
-  goal.pose.pose.position.y = y.value();
-  goal.pose.header.frame_id = "map";
+  auto pose = getInput<geometry_msgs::msg::PoseStamped>("pose");
+  if (!pose)
+  {
+    RCLCPP_ERROR(logger(), "%s: missing input 'pose': %s", name().c_str(),
+                 pose.error().c_str());
+    return false;
+  }
+  goal.pose = pose.value();
+  if (goal.pose.header.frame_id.empty())
+  {
+    goal.pose.header.frame_id = "map";
+  }
   return true;
 }
 
@@ -30,6 +37,5 @@ void NavigateToPose::onHalt()
   RCLCPP_INFO(logger(), "%s: onHalt", name().c_str());
 }
 
-// Plugin registration.
-// The class NavigateToPose will self register with name  "NavigateToPose".
+// Plugin registration: registers the class NavigateToPose as "NavigateToPose".
 CreateRosNodePlugin(NavigateToPose, "NavigateToPose");

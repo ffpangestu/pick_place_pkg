@@ -2,18 +2,27 @@
   <arg name="navigation" default="True"/>
   <arg name="moveit" default="True"/>
   <arg name="is_public_sim" default="True"/>
-  <arg name="world_name" default="lab_room_aruco"/>
+  <!-- World from h_da_gazebo_worlds/worlds (file name without .world) -->
+  <arg name="world" default="lab_room_aruco"/>
+  <!-- Must stay True: without SLAM, Nav2 looks up pal_maps/maps/<world_name>, which does not exist for these worlds -->
   <arg name="slam" default="True"/>
+  <!-- False for headless runs (approach_test_batch.py) -->
+  <arg name="gzclient" default="True"/>
+  <arg name="rviz" default="True"/>
 
   <include file="$(find-pkg-share tiago_gazebo)/launch/tiago_gazebo.launch.py">
     <arg name="navigation" value="$(var navigation)"/>
     <arg name="moveit" value="$(var moveit)"/>
     <arg name="is_public_sim" value="$(var is_public_sim)"/>
-    <arg name="world_name" value="$(var world_name)"/>
+    <arg name="world_name" value="$(find-pkg-share h_da_gazebo_worlds)/worlds/$(var world).world"/>
     <arg name="slam" value="$(var slam)"/>
+    <arg name="gzclient" value="$(var gzclient)"/>
+    <arg name="rviz" value="$(var rviz)"/>
   </include>
 
   <include file="$(find-pkg-share bt_composer)/launch/bt_composer.launch.xml"/>
 
-  <include file="$(find-pkg-share bt_composer)/launch/aruco_pose_launcher.launch.xml"/>
+  <include file="$(find-pkg-share aruco_pose)/launch/aruco_pose.launch.py">
+    <arg name="use_sim_time" value="True"/>
+  </include>
 </launch>

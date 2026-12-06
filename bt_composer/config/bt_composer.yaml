@@ -1,9 +1,29 @@
+# Parameters of the two tree execution servers started by launch/bt_composer.launch.xml.
+# A server executes one tree at a time (report Section 3.7).
+
+# Worker server: executes the use-case trees, e.g. PickAndPlace, PickAruco, SearchAruco.
 bt_action_server:
   ros__parameters:
-    action_name: "composer" # Optional (defaults to `bt_action_server`)
-    tick_frequency: 100 # Optional (defaults to 100 Hz)
-    groot2_port: 1667 # Optional (defaults to 1667)
-    ros_plugins_timeout: 1000  # Optional (defaults 1000 ms)
+    action_name: "composer"   # ROS2 Action of the server (default: bt_action_server)
+    tick_frequency: 100       # Hz (default: 100)
+    groot2_port: 1667         # Groot2 also uses port + 1 (default: 1667)
+    ros_plugins_timeout: 1000 # ms (default: 1000)
+
+    plugins:
+      - behaviortree_cpp/bt_plugins
+      - bt_composer/bt_plugins
+
+    behavior_trees:
+      - bt_composer/behavior_trees
+
+# Main server: executes trees that call sub-trees on the worker server through the
+# ExecuteTree BT Node (NavigationTest). A tree must not call ExecuteTree on its own server.
+bt_main_server:
+  ros__parameters:
+    action_name: "composer_main"
+    tick_frequency: 100
+    groot2_port: 1669         # 1667/1668 are used by the worker server
+    ros_plugins_timeout: 1000
 
     plugins:
       - behaviortree_cpp/bt_plugins

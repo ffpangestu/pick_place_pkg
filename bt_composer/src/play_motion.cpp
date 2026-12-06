@@ -31,6 +31,5 @@ void PlayMotion::onHalt()
   RCLCPP_INFO(logger(), "%s: onHalt", name().c_str());
 }
 
-// Plugin registration.
-// The class PlayMotion will self register with name  "PlayMotion".
+// Plugin registration: registers the class PlayMotion as "PlayMotion".
 CreateRosNodePlugin(PlayMotion, "PlayMotion");

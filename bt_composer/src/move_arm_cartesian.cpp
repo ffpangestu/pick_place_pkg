@@ -25,8 +25,11 @@ bool MoveArmCartesian::setGoal(RosActionNode::Goal& goal)
   const double jump_threshold = 0.0; 
   moveit_msgs::msg::RobotTrajectory trajectory;
   double fraction = move_group_->computeCartesianPath(waypoints, eef_step, jump_threshold, trajectory);
-  if (fraction<0.9) {
-    RCLCPP_WARN(moveit_node_->get_logger(), "Cartesian path only %.2f%% achieved", fraction * 100.0);
+  // The trajectory is only executed if at least 95% of the requested path could be planned.
+  constexpr double kMinFraction = 0.95;
+  if (fraction < kMinFraction) {
+    RCLCPP_WARN(moveit_node_->get_logger(), "Cartesian path only %.1f%% achieved (minimum %.0f%%)",
+                fraction * 100.0, kMinFraction * 100.0);
     return false;  
   }
   
@@ -54,6 +57,5 @@ void MoveArmCartesian::onHalt()
   RCLCPP_INFO(logger(), "%s: onHalt", name().c_str());
 }
 
-// Plugin registration.
-// The class MoveArmCartesian will self register with name  "MoveArmCartesian".
+// Plugin registration: registers the class MoveArmCartesian as "MoveArmCartesian".
 CreateRosNodePlugin(MoveArmCartesian, "MoveArmCartesian");

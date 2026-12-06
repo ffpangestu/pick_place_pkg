@@ -3,6 +3,7 @@ geometry_msgs/PoseStamped[] poses
 int32 target_id
 string target_frame_id
 geometry_msgs/Pose offset
+string orientation_mode
 ---
 bool success
 string message

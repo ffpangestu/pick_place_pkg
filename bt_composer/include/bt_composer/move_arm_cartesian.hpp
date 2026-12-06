@@ -1,9 +1,15 @@
+#pragma once
+
 #include "behaviortree_ros2/bt_action_node.hpp"
 #include "control_msgs/action/follow_joint_trajectory.hpp"
 #include "moveit/move_group_interface/move_group_interface.h"
+#include "bt_composer/pose_conversion.hpp"
 
 using namespace BT;
 
+// MoveArmCartesian: linear end-effector motion by (dx, dy, dz) with MoveIt
+// computeCartesianPath() (eef_step 0.01 m). Report Section 3.3.2.
+// FAILURE (nothing executed) if less than 95 % of the path can be planned.
 class MoveArmCartesian : public RosActionNode<control_msgs::action::FollowJointTrajectory>
 {
 public:
@@ -35,10 +41,11 @@ public:
 
   static BT::PortsList providedPorts()
   {
-    return providedBasicPorts({  BidirectionalPort<geometry_msgs::msg::Pose>("current_eef_pose"),
-                                 InputPort<double>("dx"), 
-                                 InputPort<double>("dy"),
-                                 InputPort<double>("dz")});
+    return providedBasicPorts({  BidirectionalPort<geometry_msgs::msg::Pose>("current_eef_pose",
+                                   "Start of the linear motion; set to its end after planning"),
+                                 InputPort<double>("dx", "Displacement in the planning frame (m)"),
+                                 InputPort<double>("dy", "Displacement in the planning frame (m)"),
+                                 InputPort<double>("dz", "Displacement in the planning frame (m)")});
   }
 
   bool setGoal(Goal& goal) override;

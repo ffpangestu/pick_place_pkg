@@ -1,0 +1,45 @@
+<root BTCPP_format="4">
+  <!-- PickAndPlace: the full task as one Sequence of sub-trees on /composer.
+       Report Section 4.5, Figure 16.
+       Markers in lab_room_aruco: ID 1 pick table, ID 0 can, ID 3 home, ID 2 place table.
+       Run: ros2 action send_goal /composer btcpp_ros2_interfaces/action/ExecuteTree \
+              "{target_tree: PickAndPlace}" -->
+  <BehaviorTree ID="PickAndPlace">
+    <Sequence>
+      <!-- 1. Pick table. Tight tolerance 0.25 m / 0.25 rad: with 0.35 the can was out of view
+              after the tilt. Offset 1.1 m puts the can about 0.58 m in front of the base. -->
+      <SubTree ID="SearchAndApproachArucoStepwise" target_id="1"
+               offset="0.0;0.0;1.1;0.0;3.14159;0.0"
+               orientation_mode="planar" speed_limit="20.0" step_distance="1.0"
+               xy_tolerance="0.25" yaw_tolerance="0.25"/>
+
+      <!-- 2. Look down onto the table (-0.97 rad, just above the soft limit) and centre on the
+              can. Mode marker: planar fails for a flat marker. Loose tolerances: the pick only
+              needs the can in view, and the loop does not correct the vertical error. -->
+      <MoveHead pan="0.0" tilt="-0.97" action_name="head_controller/follow_joint_trajectory"/>
+      <!-- Let the camera image settle after the head motion -->
+      <Sleep msec="1000"/>
+      <SubTree ID="CenterCameraOnArucoIterative" target_id="0" orientation_mode="marker"
+               tolerance_h="0.1" tolerance_v="0.2"/>
+
+      <!-- 3. Pick -->
+      <SubTree ID="PickAruco" target_id="0"/>
+
+      <!-- 4. Home position (waypoint, relaxed tolerance) -->
+      <MoveHead pan="0.0" tilt="0.0" action_name="head_controller/follow_joint_trajectory"/>
+      <SubTree ID="SearchAndApproachArucoStepwise" target_id="3"
+               offset="0.0;0.0;1.0;0.0;3.14159;0.0"
+               orientation_mode="planar" speed_limit="20.0" step_distance="1.0"
+               xy_tolerance="0.35" yaw_tolerance="0.35"/>
+
+      <!-- 5. Place table (relaxed tolerance: the table is wide enough) -->
+      <SubTree ID="SearchAndApproachArucoStepwise" target_id="2"
+               offset="0.0;0.0;1.0;0.0;3.14159;0.0"
+               orientation_mode="planar" speed_limit="20.0" step_distance="1.0"
+               xy_tolerance="0.35" yaw_tolerance="0.35"/>
+
+      <!-- 6. Place -->
+      <SubTree ID="PlaceObject"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

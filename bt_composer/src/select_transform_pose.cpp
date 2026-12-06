@@ -1,18 +1,35 @@
 #include "bt_composer/select_transform_pose.hpp"
 #include "behaviortree_ros2/plugins.hpp"
+#include <tf2/LinearMath/Quaternion.h>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 
 bool SelectTransformPose::setRequest(Request::SharedPtr& request)
 {
-  geometry_msgs::msg::Pose offset;
-
   getInput("ids", request->ids);
   getInput("poses", request->poses);
   getInput("target_id", request->target_id);
   getInput("target_frame_id", request->target_frame_id);
 
-  getInput("offset_x", request->offset.position.x);
-  getInput("offset_y", request->offset.position.y);
-  getInput("offset_z", request->offset.position.z);
+  if (auto offset = getInput<geometry_msgs::msg::Pose>("offset"))
+  {
+    // Offset given as a Pose message (marker frame)
+    request->offset = offset.value();
+  }
+  else
+  {
+    getInput("offset_x", request->offset.position.x);
+    getInput("offset_y", request->offset.position.y);
+    getInput("offset_z", request->offset.position.z);
+
+    float roll = 0.0, pitch = 0.0, yaw = 0.0;
+    getInput("offset_roll", roll);
+    getInput("offset_pitch", pitch);
+    getInput("offset_yaw", yaw);
+    tf2::Quaternion q;
+    q.setRPY(roll, pitch, yaw);
+    request->offset.orientation = tf2::toMsg(q);
+  }
+  getInput("orientation_mode", request->orientation_mode);
   return true;
 }
 
@@ -37,6 +54,5 @@ BT::NodeStatus SelectTransformPose::onFailure(BT::ServiceNodeErrorCode error)
   return BT::NodeStatus::FAILURE;
 }
 
-// Plugin registration.
-// The class SelectTransformPose will self register with name  "SelectTransformPose".
+// Plugin registration: registers the class SelectTransformPose as "SelectTransformPose".
 CreateRosNodePlugin(SelectTransformPose, "SelectTransformPose");

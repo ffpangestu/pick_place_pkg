@@ -1,0 +1,40 @@
+<root BTCPP_format="4">
+  <!-- PickAruco: top grasp of the object next to a marker that is in view (no search).
+       Prepare, detect, approach (point-to-point), lower (linear), grip, lift (linear), retreat.
+       Report Sections 3.3 and 4.5.
+       In:   target_id  ArUco ID next to the object
+       Note: offset "0;0.13;0.36" (marker frame, z up for a flat marker): the can stands
+             0.13 m behind the marker; arm_tool_link 0.36 m above it puts the grasping frame
+             (0.141 m below arm_tool_link) 0.02 m below the can top after the 0.1 m descent.
+             Grip 40 % = 0.032 m gap closes onto the can (diameter 0.058 m).
+             If DetectAruco fails after prepare_grasp (torso moves), add a MoveHead before it. -->
+  <BehaviorTree ID="PickAruco">
+    <Sequence>
+      <!-- Prepare (predefined motion) -->
+      <PlayMotion move_name="prepare_grasp" action_name="play_motion2"/>
+
+      <!-- Grasp pose in base_footprint: stays valid while the torso and arm move -->
+      <DetectAruco action_name="get_aruco_pose" ids="{aruco_ids}" poses="{aruco_poses}"/>
+      <SelectTransformPose service_name="select_transform_pose"
+                           ids="{aruco_ids}" poses="{aruco_poses}"
+                           target_id="{target_id}" target_frame_id="base_footprint"
+                           offset="0.0;0.13;0.36;0.0;0.0;0.0"
+                           pose="{target_pose}"/>
+
+      <!-- Approach (point-to-point) -->
+      <Grip opening="100" action_name="gripper_controller/follow_joint_trajectory"/>
+      <MoveArmPointToPoint target_pose="{target_pose}" current_eef_pose="{current_eef_pose}"
+                         action_name="arm_controller/follow_joint_trajectory"/>
+
+      <!-- Lower, grip and lift (linear) -->
+      <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.0" dy="0.0" dz="-0.1"
+                        action_name="arm_controller/follow_joint_trajectory"/>
+      <Grip opening="40" action_name="gripper_controller/follow_joint_trajectory"/>
+      <MoveArmCartesian current_eef_pose="{current_eef_pose}" dx="0.0" dy="0.0" dz="0.1"
+                        action_name="arm_controller/follow_joint_trajectory"/>
+
+      <!-- Retreat (predefined motion) -->
+      <PlayMotion move_name="home" action_name="play_motion2"/>
+    </Sequence>
+  </BehaviorTree>
+</root>

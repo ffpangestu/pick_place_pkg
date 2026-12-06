@@ -1,0 +1,36 @@
+<root BTCPP_format="4">
+  <!-- ApproachAruco: iterative tree, search the marker and navigate to the goal in front of
+       it until the goal is reached (at most 4 passes). Report Section 4.4, Figure 11.
+       In:   target_id, offset, orientation_mode as in SearchAruco (use planar)
+             speed_limit  percent, for NavigateWithSpeedLimit
+             xy_tolerance [m], yaw_tolerance [rad]  optional, default 0.25
+       Out:  result_pose  last goal in map
+       Note: the goal check uses the goal in base_footprint, so it does not depend on the
+             localisation. Tolerances below 0.25 also need a tighter Nav2 goal checker. -->
+  <BehaviorTree ID="ApproachAruco">
+    <RetryUntilSuccessful num_attempts="4">
+      <Sequence>
+        <SubTree ID="SearchAruco" target_id="{target_id}" offset="{offset}"
+                 orientation_mode="{orientation_mode}"
+                 aruco_ids="{aruco_ids}" aruco_poses="{aruco_poses}" result_pose="{result_pose}"/>
+        <Fallback>
+          <!-- Goal reached? -->
+          <Sequence>
+            <SelectTransformPose service_name="select_transform_pose"
+                                 ids="{aruco_ids}" poses="{aruco_poses}"
+                                 target_id="{target_id}" target_frame_id="base_footprint"
+                                 offset="{offset}" orientation_mode="{orientation_mode}"
+                                 pose="{goal_from_robot}"/>
+            <IsPoseWithinTolerance pose="{goal_from_robot}"
+                                   xy_tolerance="{xy_tolerance}" yaw_tolerance="{yaw_tolerance}"/>
+          </Sequence>
+          <!-- Not reached: navigate to the goal, then the next pass -->
+          <Sequence>
+            <SubTree ID="NavigateWithSpeedLimit" pose="{result_pose}" speed_limit="{speed_limit}"/>
+            <AlwaysFailure/>
+          </Sequence>
+        </Fallback>
+      </Sequence>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+</root>
